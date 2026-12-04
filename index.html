@@ -134,8 +134,7 @@
           <span class="font-bold text-slate-700 dark:text-slate-300">נתוני שוק מעודכנים להיום (12/2026):</span>
         </div>
         <div class="flex items-center gap-6 shrink-0">
-          <div>ריבית בנק ישראל: <strong id="tickerBoi" class="text-indigo-600 dark:text-indigo-400">4.25%</strong></div>
-          <div>פריים (בנק ישראל + 1.5%): <strong id="tickerPrime" class="text-blue-600 dark:text-blue-400">5.75%</strong></div>
+          <div>פריים: <strong id="tickerPrime" class="text-blue-600 dark:text-blue-400">6.00%</strong></div>
           <div>עוגן אג"ח שנתיים: <strong id="tickerBond2" class="text-blue-600 dark:text-blue-400">3.37%</strong></div>
           <div>עוגן אג"ח 5 שנ': <strong id="tickerBond5" class="text-blue-600 dark:text-blue-400">3.85%</strong></div>
           <div>תחזית אינפלציה: <strong id="tickerInflation" class="text-blue-600 dark:text-blue-400">2.50%</strong></div>
@@ -373,6 +372,66 @@
       </div>
     </div>
 
+  
+      <!-- EDUCATIONAL SECTION: SPITZER EXPONENTIAL CURVE EXPLAINED -->
+      <div class="glass p-6 rounded-3xl border border-slate-200 dark:border-slate-800 space-y-6 shadow-sm print-card">
+        <div class="border-b border-slate-100 dark:border-slate-800 pb-3">
+          <h3 class="text-lg font-bold flex items-center gap-2 text-blue-600 dark:text-blue-400">
+            <span>🧠</span> מדוע לוח שפיצר אינו ליניארי אלא עקומה מעריכית?
+          </h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">הסבר כלכלי ומתמטי פשוט: איך כסף קטן מוחק שנים רבות, ולמה התוספת שווה הון</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed">
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 space-y-2">
+            <h4 class="font-bold text-sm text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
+              <span>📉</span> למה ה-500 ₪ הראשונים מוחקים 6.5 שנים?
+            </h4>
+            <p class="text-slate-600 dark:text-slate-300">
+              במשכנתא ארוכה ל-25–30 שנה, השנים הרחוקות (שנים 20 עד 30) מורכבות כמעט אך ורק מ*ריבית טהורה* שנזרקת לפח, בעוד הקרן בהן זעירה.
+            </p>
+            <p class="text-slate-600 dark:text-slate-300">
+              כשאתה מוסיף סכום חודשי קטן כבר מההתחלה, אתה "גוזר" את הזנב הכי יקר והכי רחוק של המשכנתא. לכן הסכום הראשון מייצר קפיצה ענקית של שנים שנמחקות בבת אחת!
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 space-y-2">
+            <h4 class="font-bold text-sm text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
+              <span>🚀</span> למה תוספת של 3,000 ₪ לא מקצרת פי 6?
+            </h4>
+            <p class="text-slate-600 dark:text-slate-300">
+              כי אי אפשר לקצר מתחת לאפס שנים! ככל שהמשכנתא מתקצרת ומתקרבת לשנים הראשונות, נשארת בעיקר הקרן עצמה של ההלוואה.
+            </p>
+            <p class="text-slate-600 dark:text-slate-300">
+              לכן כל תוספת מעבר לזה מוחקת פחות שנים, אבל *חוסכת סכומי עתק של ריביות במזומן* (עד 270,000 ₪ נקיים בכיס שלכם!).
+            </p>
+          </div>
+        </div>
+
+        <!-- DICTIONARY OF TERMS -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-3 pt-2">
+          <div class="p-3 rounded-xl bg-blue-50/50 dark:bg-blue-950/20 border border-blue-100 dark:border-blue-900/40">
+            <div class="font-bold text-xs text-blue-700 dark:text-blue-300 mb-1">ריבית פריים</div>
+            <div class="text-[11px] text-slate-600 dark:text-slate-400">מוגדרת כריבית בנק ישראל + 1.5%. אין בה הצמדה למדד ואין קנס פירעון מוקדם לעולם.</div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-indigo-50/50 dark:bg-indigo-950/20 border border-indigo-100 dark:border-indigo-900/40">
+            <div class="font-bold text-xs text-indigo-700 dark:text-indigo-300 mb-1">עוגן אג"ח ומרווח</div>
+            <div class="text-[11px] text-slate-600 dark:text-slate-400">העוגן נקבע מתשואות אג"ח המדינה, והמרווח הוא רווח הבנק שנעול לכל תקופת ההלוואה.</div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-100 dark:border-emerald-900/40">
+            <div class="font-bold text-xs text-emerald-700 dark:text-emerald-300 mb-1">זכאות משרד השיכון</div>
+            <div class="text-[11px] text-slate-600 dark:text-slate-400">הלוואה מסובסדת ב-2.30%–3.00% הפטורה לחלוטין לפי חוק מעמלות היוון בכל פירעון.</div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-100 dark:border-amber-900/40">
+            <div class="font-bold text-xs text-amber-700 dark:text-amber-300 mb-1">הצמדה למדד</div>
+            <div class="text-[11px] text-slate-600 dark:text-slate-400">מדד המחירים לצרכן (ממוצע 2.5% שנתי). מגדיל את הקרן אם האינפלציה עולה.</div>
+          </div>
+        </div>
+      </div>
+
   </main>
 
   <script>
@@ -380,9 +439,35 @@
     let currentUserPhone = null;
     let currentMode = 'zuriel';
 
+    // AUTO SAVE & RESTORE
+    function saveUserState() {
+      const state = {
+        propVal: document.getElementById('propValueInput').value,
+        loan: document.getElementById('loanAmountInput').value,
+        targetPmt: document.getElementById('targetPmtInput').value,
+        slider: document.getElementById('extraPaymentSlider').value,
+        mode: currentMode
+      };
+      localStorage.setItem('sm_user_state', JSON.stringify(state));
+    }
+
+    function restoreUserState() {
+      const saved = localStorage.getItem('sm_user_state');
+      if (saved) {
+        try {
+          const s = JSON.parse(saved);
+          if (s.propVal) document.getElementById('propValueInput').value = s.propVal;
+          if (s.loan) document.getElementById('loanAmountInput').value = s.loan;
+          if (s.targetPmt) document.getElementById('targetPmtInput').value = s.targetPmt;
+          if (s.slider) document.getElementById('extraPaymentSlider').value = s.slider;
+          if (s.mode) switchMode(s.mode);
+        } catch(e){}
+      }
+    }
+
+
     let marketRates = {
-      boiRate: 4.25,
-      prime: 5.75,
+      prime: 6.00,
       bond2: 3.37,
       bond5: 3.85,
       inflation: 2.50
@@ -473,6 +558,7 @@
     }
 
     function calculateAll() {
+      saveUserState();
       const loan = parseFloat(document.getElementById('loanAmountInput').value) || 715000;
       const propVal = parseFloat(document.getElementById('propValueInput').value) || 1500000;
 
@@ -521,6 +607,7 @@
 
     // SLIDER SIMULATOR (ACCURATE SPITZER)
     function updateSliderSim() {
+      saveUserState();
       const extra = parseInt(document.getElementById('extraPaymentSlider').value) || 0;
       document.getElementById('sliderValDisplay').innerText = extra.toLocaleString();
 
@@ -627,7 +714,6 @@
 
     function updateTicker() {
       document.getElementById('tickerPrime').innerText = marketRates.prime.toFixed(2) + '%';
-      if(document.getElementById('tickerBoi')) document.getElementById('tickerBoi').innerText = (marketRates.boiRate || 4.25).toFixed(2) + '%';
       document.getElementById('tickerBond2').innerText = marketRates.bond2.toFixed(2) + '%';
       document.getElementById('tickerBond5').innerText = marketRates.bond5.toFixed(2) + '%';
       document.getElementById('tickerInflation').innerText = marketRates.inflation.toFixed(2) + '%';
@@ -638,6 +724,7 @@
     }
 
     window.onload = function() {
+      restoreUserState();
       updateTicker();
     };
   </script>
