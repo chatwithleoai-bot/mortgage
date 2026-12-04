@@ -134,7 +134,8 @@
           <span class="font-bold text-slate-700 dark:text-slate-300">נתוני שוק מעודכנים להיום (12/2026):</span>
         </div>
         <div class="flex items-center gap-6 shrink-0">
-          <div>פריים: <strong id="tickerPrime" class="text-blue-600 dark:text-blue-400">6.00%</strong></div>
+          <div>ריבית בנק ישראל: <strong id="tickerBoi" class="text-indigo-600 dark:text-indigo-400">4.25%</strong></div>
+          <div>פריים (בנק ישראל + 1.5%): <strong id="tickerPrime" class="text-blue-600 dark:text-blue-400">5.75%</strong></div>
           <div>עוגן אג"ח שנתיים: <strong id="tickerBond2" class="text-blue-600 dark:text-blue-400">3.37%</strong></div>
           <div>עוגן אג"ח 5 שנ': <strong id="tickerBond5" class="text-blue-600 dark:text-blue-400">3.85%</strong></div>
           <div>תחזית אינפלציה: <strong id="tickerInflation" class="text-blue-600 dark:text-blue-400">2.50%</strong></div>
@@ -380,7 +381,8 @@
     let currentMode = 'zuriel';
 
     let marketRates = {
-      prime: 6.00,
+      boiRate: 4.25,
+      prime: 5.75,
       bond2: 3.37,
       bond5: 3.85,
       inflation: 2.50
@@ -625,6 +627,7 @@
 
     function updateTicker() {
       document.getElementById('tickerPrime').innerText = marketRates.prime.toFixed(2) + '%';
+      if(document.getElementById('tickerBoi')) document.getElementById('tickerBoi').innerText = (marketRates.boiRate || 4.25).toFixed(2) + '%';
       document.getElementById('tickerBond2').innerText = marketRates.bond2.toFixed(2) + '%';
       document.getElementById('tickerBond5').innerText = marketRates.bond5.toFixed(2) + '%';
       document.getElementById('tickerInflation').innerText = marketRates.inflation.toFixed(2) + '%';
