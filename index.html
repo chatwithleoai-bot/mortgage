@@ -463,7 +463,7 @@
   <script>
     const MASTER_ADMIN = "0539514613";
     let currentUserPhone = null;
-    let currentMode = 'general';
+    let currentMode = 'zuriel';
 
     // AUTO SAVE & RESTORE
     function saveUserState() {
@@ -599,7 +599,7 @@
 
     function switchMode(mode) {
       currentMode = mode;
-      document.getElementById('modeZurielBtn').className = false ? 'px-3 py-1.5 rounded-xl text-xs font-bold transition-all bg-blue-600 text-white shadow-sm' : 'px-3 py-1.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all';
+      document.getElementById('modeZurielBtn').className = mode === 'zuriel' ? 'px-3 py-1.5 rounded-xl text-xs font-bold transition-all bg-blue-600 text-white shadow-sm' : 'px-3 py-1.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all';
       document.getElementById('modeGeneralBtn').className = mode === 'general' ? 'px-3 py-1.5 rounded-xl text-xs font-bold transition-all bg-blue-600 text-white shadow-sm' : 'px-3 py-1.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all';
       calculateAll();
     }
