@@ -540,6 +540,14 @@
       document.getElementById('appDashboard').classList.remove('hidden');
       document.getElementById('logoutBtn').classList.remove('hidden');
 
+      if (currentUserPhone === MASTER_ADMIN) {
+        const saved = localStorage.getItem('sm_user_state');
+        if (!saved) {
+          document.getElementById('loanAmountInput').value = 698000;
+          document.getElementById('targetPmtInput').value = 4280;
+        }
+      }
+
       const badge = document.getElementById('authStatusBadge');
       badge.classList.remove('hidden');
       badge.classList.add('flex');
@@ -627,23 +635,26 @@
       const tbody = document.getElementById('tracksTableBody');
       tbody.innerHTML = '';
 
-      const pAmt = Math.round(loan * 0.33);
-      const kAmt = Math.round(loan * 0.33);
-      const mAmt = loan - pAmt - kAmt;
-      const pRate = Math.max(0, marketRates.prime - 0.65).toFixed(2);
-      const mRate = (marketRates.bond2 + 0.85).toFixed(2);
-
-      let tracks = [
-        { name: 'פריים לא צמוד (1/3)', balance: pAmt, currentRate: pRate + '%', newRate: pRate + '%', years: '25 שנ\'', pmt: Math.round(pmt(parseFloat(pRate)/100/12, 300, pAmt)) },
-        { name: 'קל"צ - קבוע לא צמוד (1/3)', balance: kAmt, currentRate: '4.95%', newRate: '4.95%', years: '20 שנ\'', pmt: Math.round(pmt(0.0495/12, 240, kAmt)) },
-        { name: 'מל"צ - משתנה לא צמודה (1/3)', balance: mAmt, currentRate: mRate + '%', newRate: mRate + '%', years: '25 שנ\'', pmt: Math.round(pmt(parseFloat(mRate)/100/12, 300, mAmt)) }
-      ];
-      if (false) {
-        const loan = parseFloat(document.getElementById('loanAmountInput').value) || 715000;
+      let tracks = [];
+      if (currentUserPhone === MASTER_ADMIN) {
+        // Specific verified portfolio for Zuriel & Hila Zadok
         tracks = [
-          { name: 'פריים לא צמוד (1/3)', balance: Math.round(loan * 0.33), currentRate: '5.50%', newRate: '5.50%', years: '25 שנ\'', pmt: Math.round(pmt(0.055/12, 300, loan*0.33)) },
-          { name: 'קל"צ - קבוע לא צמוד (1/3)', balance: Math.round(loan * 0.33), currentRate: '4.95%', newRate: '4.95%', years: '20 שנ\'', pmt: Math.round(pmt(0.0495/12, 240, loan*0.33)) },
-          { name: 'מל"צ - משתנה כל 5 (1/3)', balance: Math.round(loan * 0.34), currentRate: '4.22%', newRate: '4.22%', years: '25 שנ\'', pmt: Math.round(pmt(0.0422/12, 300, loan*0.34)) }
+          { name: 'חלק 19 (משתנה לא צמודה, עדכון 15/12)', balance: 475280, currentRate: '4.98%', newRate: '4.22%', years: '24 שנ\'', pmt: 2627 },
+          { name: 'זכאות משרד השיכון (קבועה צמודה)', balance: 222720, currentRate: '2.30%', newRate: '2.30%', years: '13 שנ\'', pmt: 1653 },
+          { name: 'מענק מותנה (צמוד 2% - נמחק)', balance: 40000, currentRate: '2.00%', newRate: '2.00%', years: 'למחיקה', pmt: 0 }
+        ];
+      } else {
+        const loan = parseFloat(document.getElementById('loanAmountInput').value) || 715000;
+        const pAmt = Math.round(loan * 0.33);
+        const kAmt = Math.round(loan * 0.33);
+        const mAmt = loan - pAmt - kAmt;
+        const pRate = Math.max(0, marketRates.prime - 0.65).toFixed(2);
+        const mRate = (marketRates.bond2 + 0.85).toFixed(2);
+
+        tracks = [
+          { name: 'פריים לא צמוד (1/3)', balance: pAmt, currentRate: pRate + '%', newRate: pRate + '%', years: '25 שנ\'', pmt: Math.round(pmt(parseFloat(pRate)/100/12, 300, pAmt)) },
+          { name: 'קל"צ - קבוע לא צמוד (1/3)', balance: kAmt, currentRate: '4.95%', newRate: '4.95%', years: '20 שנ\'', pmt: Math.round(pmt(0.0495/12, 240, kAmt)) },
+          { name: 'מל"צ - משתנה לא צמודה (1/3)', balance: mAmt, currentRate: mRate + '%', newRate: mRate + '%', years: '25 שנ\'', pmt: Math.round(pmt(parseFloat(mRate)/100/12, 300, mAmt)) }
         ];
       }
 
@@ -661,12 +672,41 @@
         tbody.appendChild(tr);
       });
     }
-
     // SLIDER SIMULATOR (ACCURATE SPITZER)
     function updateSliderSim() {
       saveUserState();
       const extra = parseInt(document.getElementById('extraPaymentSlider').value) || 0;
       document.getElementById('sliderValDisplay').innerText = extra.toLocaleString();
+
+      if (currentUserPhone === MASTER_ADMIN) {
+        // Specific simulation for Zuriel's portfolio: extra payment targets Part 19 (24-year track)
+        const bal19 = 475280;
+        const r19 = 0.0422 / 12;
+        const baseMonthly19 = 2627;
+        const baseZakaot = 1653;
+        const baseTotalZuriel = (baseMonthly19 * 288) + (baseZakaot * 156);
+        const newMonthly19 = baseMonthly19 + extra;
+        const newMonthlyTotal = newMonthly19 + baseZakaot;
+
+        let months19 = 288;
+        if (extra > 0) {
+          const num = Math.log(1 - (bal19 * r19) / newMonthly19);
+          const den = Math.log(1 + r19);
+          months19 = Math.max(12, Math.round(-num / den));
+        }
+
+        const yearsNeeded = (months19 / 12).toFixed(1);
+        const yearsCut = Math.max(0, ((288 - months19) / 12)).toFixed(1);
+        const newTotalZuriel = Math.round(newMonthly19 * months19) + (baseZakaot * 156);
+        const saved = Math.max(0, baseTotalZuriel - newTotalZuriel);
+
+        document.getElementById('simYearsCut').innerText = yearsCut > 0 ? yearsCut + ' שנים' : '0 שנים';
+        document.getElementById('simNewDuration').innerText = 'תקופה נותרת (חלק 19): ' + yearsNeeded + ' שנים';
+        document.getElementById('simMoneySaved').innerText = saved.toLocaleString() + ' ₪';
+        document.getElementById('simTotalCost').innerText = newTotalZuriel.toLocaleString() + ' ₪';
+        document.getElementById('simNewMonthlyPmt').innerText = 'החזר חודשי חדש: ' + newMonthlyTotal.toLocaleString() + ' ₪';
+        return;
+      }
 
       const loan = parseFloat(document.getElementById('loanAmountInput').value) || 715000;
 
@@ -702,7 +742,6 @@
       document.getElementById('simTotalCost').innerText = newTotal.toLocaleString() + ' ₪';
       document.getElementById('simNewMonthlyPmt').innerText = 'החזר חודשי חדש: ' + newMonthly.toLocaleString() + ' ₪';
     }
-
     function compareBanks() {
       const primeA = parseFloat(document.getElementById('bankAPrime').value) || 5.85;
       const marginA = parseFloat(document.getElementById('bankAMargin').value) || 0.85;
