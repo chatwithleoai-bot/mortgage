@@ -138,23 +138,6 @@
             📈 עדכון ריביות ועוגנים (Ella)
           </button>
         </div>
-      <!-- STATION 15/12 NOTIFICATION BANNER (FOR ZURIEL) -->
-      <div id="zurielStationBanner" class="hidden p-4 rounded-2xl bg-gradient-to-r from-emerald-50 via-teal-50 to-blue-50 dark:from-emerald-950/40 dark:via-teal-950/30 dark:to-blue-950/20 border-2 border-emerald-500/40 shadow-sm flex flex-wrap items-center justify-between gap-4 no-print">
-        <div class="space-y-1">
-          <div class="flex items-center gap-2">
-            <span class="text-lg">📉</span>
-            <span class="font-bold text-sm text-emerald-900 dark:text-emerald-200">הריבית ירדה! ההחזר החודשי שלך יורד אוטומטית ב-204 ₪ / חודש ב-15.12.2026</span>
-            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-600 text-white font-mono">חיסכון של 4,898 ₪</span>
-          </div>
-          <p class="text-xs text-slate-600 dark:text-slate-300">
-            ההחזר הנוכחי שלכם (4,241 ₪) יורד ישירות ל-<strong>4,037 ₪</strong> הודות לירידת תשואת האג"ח (מ-4.98% ל-4.22% בחלק 19).
-          </p>
-        </div>
-        <div class="text-left font-mono bg-white dark:bg-slate-900 px-4 py-2 rounded-xl border border-emerald-200 dark:border-emerald-800 shadow-sm">
-          <div class="text-[11px] text-slate-400">החזר אוטומטי מ-15/12:</div>
-          <div class="text-xl font-black text-emerald-600 dark:text-emerald-400">4,037 ₪ <span class="text-xs line-through text-slate-400">4,241 ₪</span></div>
-        </div>
-      </div>
       </div>
 
       <!-- LIVE MARKET TICKER -->
@@ -268,6 +251,52 @@
           
         </div>
 
+      </div>
+
+      <!-- INFLATION & ZAKAOT EXPLANATION CARD (FOR ZURIEL) -->
+      <div id="zakaotInflationCard" class="hidden glass p-6 rounded-3xl border border-amber-200 dark:border-amber-900/50 bg-gradient-to-br from-amber-50/40 via-white to-orange-50/30 dark:from-slate-900 dark:via-slate-900 dark:to-amber-950/20 shadow-sm space-y-4 print-card">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-amber-100 dark:border-amber-900/40 pb-3">
+          <div>
+            <h3 class="text-base font-bold flex items-center gap-2 text-slate-800 dark:text-slate-200">
+              <span>💡</span> פיצוח מסלול הזכאות (222,720 ₪): מה המשמעות של "הצמדה למדד" ובכמה ההחזר עלה?
+            </h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">הסבר כספי פשוט ושקוף על עליית המדד מול הריבית הקבועה</p>
+          </div>
+          <span class="px-3 py-1 rounded-full text-xs font-bold font-mono bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">
+            ריבית קבועה 2.30%
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm">
+            <span class="text-xs font-bold text-slate-500 dark:text-slate-400 block mb-1">החזר חודשי מקורי (לפני מדד)</span>
+            <div class="text-2xl font-black font-mono text-slate-700 dark:text-slate-300">1,464 ₪</div>
+            <span class="text-[11px] text-slate-400 mt-1 block">לפי 222,720 ₪ ב-2.30% ל-15 שנה</span>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-800 border border-amber-200 dark:border-amber-800/60 shadow-sm">
+            <span class="text-xs font-bold text-amber-700 dark:text-amber-300 block mb-1">ההחזר היום בפועל (אחרי המדד)</span>
+            <div class="text-2xl font-black font-mono text-amber-600 dark:text-amber-400">1,546 ₪</div>
+            <span class="text-[11px] font-bold text-amber-600 dark:text-amber-400 mt-1 block">עלייה של +82 ₪ / חודש בלבד!</span>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-800 border border-emerald-200 dark:border-emerald-800/60 shadow-sm">
+            <span class="text-xs font-bold text-emerald-700 dark:text-emerald-300 block mb-1">כמה חסכתם מול קל"צ לא צמוד?</span>
+            <div class="text-2xl font-black font-mono text-emerald-600 dark:text-emerald-400">209 ₪ / חודש</div>
+            <span class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 mt-1 block">חיסכון של 2,500 ₪ בכל שנה!</span>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 text-xs leading-relaxed space-y-2">
+          <div class="font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
+            <span>📌</span> איך עובדת ההצמדה למדד רק על הקרן?
+          </div>
+          <p class="text-slate-600 dark:text-slate-300">
+            • <strong>הריבית באחוזים (2.30%):</strong> נעולה וקבועה בחוזה לכל 15 השנים. היא לא עולה ולא תעלה לעולם, גם אם המדד יזנק.<br>
+            • <strong>הקרן (החוב בשקלים):</strong> מתעדכנת לפי מדד המחירים לצרכן. אם המדד עולה ב-2.5% בשנה, על חוב של כ-200,000 ₪ מתווספים כ-5,000 ₪ לקרן, מה שמעלה את ההחזר החודשי ב-<strong>כ-30 עד 35 ₪ לחודש</strong> בשנה הבאה.<br>
+            • <strong>השורה התחתונה:</strong> מסלול קל"צ לא צמוד (ללא עליית מדד) היה מתחיל ב-1,755 ₪ לחודש. מסלול הזכאות שלכם, גם אחרי שנתיים של עליות מדד, עומד על כ-1,546 ₪ בלבד – זול ב-209 ₪ כל חודש!
+          </p>
+        </div>
       </div>
 
       <!-- FLAGSHIP FEATURE: INTERACTIVE SPITZER SLIDER -->
