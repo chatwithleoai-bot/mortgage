@@ -248,18 +248,21 @@
             </table>
           </div>
 
-          <!-- TRACK ACTIONS: ADD TRACK & CATALOG PICKER -->
-          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100 dark:border-slate-800 no-print">
-            <div class="flex items-center gap-2">
-              <button onclick="addTrackRow()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-sm flex items-center gap-1.5 transition-all">
-                <span>➕</span> הוסף מסלול לתמהיל
-              </button>
-              <button onclick="loadSampleTracks()" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-medium transition-all">
-                🔄 אפס לתמהיל לדוגמה
+          <!-- CLICKABLE TRACK CATALOG BUTTONS -->
+          <div class="space-y-2.5 pt-3 border-t border-slate-200 dark:border-slate-800 no-print">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
+                <span>⚡</span> מסלולים לחיצים לבחירה מיידית:
+              </span>
+              <button onclick="loadSampleTracks()" class="text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1">
+                <span>🔄</span> אפס לתמהיל לדוגמה
               </button>
             </div>
-            <div class="text-[11px] text-slate-400">
-              💡 טיפ: ניתן לערוך ישירות את הסכום, הריבית והשנים בכל מסלול.
+            <div id="catalogPillsContainer" class="flex flex-wrap gap-2">
+              <!-- Rendered via JS -->
+            </div>
+            <div class="text-[11px] text-slate-400 pt-1">
+              💡 טיפ: לחצו על כל מסלול כדי להוסיף אותו מיידית. ניתן לשנות את הסכום, הריבית ומספר השנים בכל שורה.
             </div>
           </div>
 
@@ -528,13 +531,13 @@
     let currentMode = 'standard';
 
     const TRACK_CATALOG = [
-      { name: 'פריים לא צמוד (P)', defaultRate: 5.35, defaultYears: 25 },
-      { name: 'קל"צ - קבועה לא צמודה', defaultRate: 4.95, defaultYears: 20 },
-      { name: 'ק"צ - קבועה צמודה למדד', defaultRate: 2.80, defaultYears: 20 },
-      { name: 'מל"צ - משתנה לא צמודה (כל 5)', defaultRate: 4.40, defaultYears: 25 },
-      { name: 'מ"צ - משתנה צמודה (כל 5)', defaultRate: 3.10, defaultYears: 25 },
-      { name: 'זכאות משרד השיכון (קבועה צמודה)', defaultRate: 2.30, defaultYears: 15 },
-      { name: 'הלוואת גישור / בלון (ריבית בלבד)', defaultRate: 5.50, defaultYears: 2 }
+      { id: 'prime', name: 'פריים לא צמוד (P)', defaultRate: 5.35, defaultYears: 25 },
+      { id: 'kalatz', name: 'קל"צ - קבועה לא צמודה', defaultRate: 4.95, defaultYears: 20 },
+      { id: 'katz', name: 'ק"צ - קבועה צמודה למדד', defaultRate: 2.80, defaultYears: 20 },
+      { id: 'malatz', name: 'מל"צ - משתנה לא צמודה (כל 5)', defaultRate: 4.40, defaultYears: 25 },
+      { id: 'matz', name: 'מ"צ - משתנה צמודה (כל 5)', defaultRate: 3.10, defaultYears: 25 },
+      { id: 'zakaot', name: 'זכאות משרד השיכון (קבועה צמודה)', defaultRate: 2.30, defaultYears: 15 },
+      { id: 'balloon', name: 'הלוואת גישור / בלון (ריבית בלבד)', defaultRate: 5.50, defaultYears: 2 }
     ];
 
     let userTracks = [];
@@ -545,6 +548,32 @@
       bond5: 3.85,
       inflation: 2.50
     };
+
+    function renderCatalogPills() {
+      const container = document.getElementById('catalogPillsContainer');
+      if (!container) return;
+      container.innerHTML = TRACK_CATALOG.map(t => `
+        <button type="button" onclick="addTrackById('${t.id}')" class="px-3 py-1.5 rounded-xl border border-blue-200 dark:border-blue-900/60 bg-blue-50/70 dark:bg-slate-800 hover:bg-blue-600 hover:text-white dark:hover:bg-blue-600 hover:border-blue-600 text-slate-800 dark:text-slate-200 text-xs font-bold transition-all shadow-sm flex items-center gap-1.5 active:scale-95 cursor-pointer">
+          <span class="text-blue-600 dark:text-blue-400 font-black">+</span>
+          <span>${t.name}</span>
+        </button>
+      `).join('');
+    }
+
+    function addTrackById(id) {
+      const track = TRACK_CATALOG.find(t => t.id === id);
+      if (!track) return;
+      userTracks.push({
+        id: track.id,
+        name: track.name,
+        balance: 150000,
+        rate: track.defaultRate,
+        years: track.defaultYears,
+        pmtText: ''
+      });
+      saveUserTracks();
+      calculateAll();
+    }
 
     function saveUserState() {
       if (!currentUserPhone) return;
@@ -628,12 +657,11 @@
 
       if (currentUserPhone === MASTER_ADMIN) {
         userTracks = [
-          { name: 'חלק 19 (משתנה לא צמודה, עדכון 15/12)', balance: 475280, rate: 4.22, years: 24, pmtText: '2,627 ₪ (ירד ב-204 ₪)' },
-          { name: 'זכאות משרד השיכון (קבועה צמודה)', balance: 222720, rate: 2.30, years: 13, pmtText: '1,410 ₪' },
-          { name: 'מענק מותנה (צמוד 2% - נמחק)', balance: 40000, rate: 2.00, years: 4, pmtText: 'מענק (0 ₪)' }
+          { id: 'part19', name: 'חלק 19 (משתנה לא צמודה, עדכון 15/12)', balance: 475280, rate: 4.22, years: 24, pmtText: '2,627 ₪ (ירד ב-204 ₪)' },
+          { id: 'zakaot', name: 'זכאות משרד השיכון (קבועה צמודה)', balance: 222720, rate: 2.30, years: 13, pmtText: '1,410 ₪' },
+          { id: 'grant', name: 'מענק מותנה (צמוד 2% - נמחק)', balance: 40000, rate: 2.00, years: 4, pmtText: 'מענק (0 ₪)' }
         ];
       } else {
-        // Completely clean slate for other users - zero personal data leaked!
         userTracks = [];
       }
       saveUserTracks();
@@ -642,18 +670,6 @@
     function saveUserTracks() {
       if (!currentUserPhone) return;
       localStorage.setItem('sm_tracks_' + currentUserPhone, JSON.stringify(userTracks));
-    }
-
-    function addTrackRow() {
-      userTracks.push({
-        name: 'פריים לא צמוד (P)',
-        balance: 200000,
-        rate: 5.35,
-        years: 25,
-        pmtText: ''
-      });
-      saveUserTracks();
-      calculateAll();
     }
 
     function removeTrackRow(index) {
@@ -666,13 +682,16 @@
       if (!userTracks[index]) return;
       if (field === 'balance' || field === 'rate' || field === 'years') {
         userTracks[index][field] = parseFloat(value) || 0;
-      } else {
-        userTracks[index][field] = value;
-        const found = TRACK_CATALOG.find(c => c.name === value);
+      } else if (field === 'id') {
+        const found = TRACK_CATALOG.find(c => c.id === value);
         if (found) {
+          userTracks[index].id = found.id;
+          userTracks[index].name = found.name;
           userTracks[index].rate = found.defaultRate;
           userTracks[index].years = found.defaultYears;
         }
+      } else {
+        userTracks[index][field] = value;
       }
       saveUserTracks();
       calculateAll();
@@ -682,9 +701,9 @@
       const loan = parseFloat(document.getElementById('loanAmountInput')?.value) || 600000;
       const third = Math.round(loan / 3);
       userTracks = [
-        { name: 'פריים לא צמוד (P)', balance: third, rate: 5.35, years: 25, pmtText: '' },
-        { name: 'קל"צ - קבועה לא צמודה', balance: third, rate: 4.95, years: 20, pmtText: '' },
-        { name: 'מל"צ - משתנה לא צמודה (כל 5)', balance: loan - (third * 2), rate: 4.40, years: 25, pmtText: '' }
+        { id: 'prime', name: 'פריים לא צמוד (P)', balance: third, rate: 5.35, years: 25, pmtText: '' },
+        { id: 'kalatz', name: 'קל"צ - קבועה לא צמודה', balance: third, rate: 4.95, years: 20, pmtText: '' },
+        { id: 'malatz', name: 'מל"צ - משתנה לא צמודה (כל 5)', balance: loan - (third * 2), rate: 4.40, years: 25, pmtText: '' }
       ];
       saveUserTracks();
       calculateAll();
@@ -722,6 +741,7 @@
         }
       }
 
+      renderCatalogPills();
       restoreUserState();
       calculateAll();
     }
@@ -809,10 +829,10 @@
               <div class="space-y-3">
                 <div class="text-3xl">📋</div>
                 <div class="font-bold text-slate-700 dark:text-slate-300 text-sm">התמהיל שלכם ריק כרגע</div>
-                <p class="text-xs text-slate-400 max-w-sm mx-auto">לחצו על <strong>"+ הוסף מסלול לתמהיל"</strong> כדי להרכיב את המשכנתא שלכם מכל מסלולי הבנקים, או טענו תמהיל לדוגמה.</p>
+                <p class="text-xs text-slate-400 max-w-sm mx-auto">לחצו על אחד מהמסלולים הלחיצים למטה כדי להוסיף אותו מיידית לתמהיל שלכם.</p>
                 <div class="flex justify-center gap-2 pt-1">
-                  <button onclick="addTrackRow()" class="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-sm">+ הוסף מסלול ראשון</button>
-                  <button onclick="loadSampleTracks()" class="px-3.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-medium">📋 טען תמהיל לדוגמה</button>
+                  <button type="button" onclick="addTrackById('prime')" class="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-sm cursor-pointer">+ הוסף פריים ראשון</button>
+                  <button type="button" onclick="loadSampleTracks()" class="px-3.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-medium cursor-pointer">📋 טען תמהיל לדוגמה</button>
                 </div>
               </div>
             </td>
@@ -831,9 +851,9 @@
         tr.className = 'hover:bg-slate-50/50 dark:hover:bg-slate-800/50 transition-colors border-b border-slate-100 dark:border-slate-800/60';
         tr.innerHTML = `
           <td class="py-2.5 font-sans">
-            <select onchange="updateTrackField(${i}, 'name', this.value)" class="bg-transparent font-bold text-slate-800 dark:text-slate-200 outline-none cursor-pointer text-xs">
-              ${TRACK_CATALOG.map(c => `<option value="${c.name}" ${t.name.includes(c.name.split(' ')[0]) || t.name === c.name ? 'selected' : ''}>${c.name}</option>`).join('')}
-              ${currentUserPhone === MASTER_ADMIN ? `<option value="${t.name}" selected>${t.name}</option>` : ''}
+            <select onchange="updateTrackField(${i}, 'id', this.value)" class="bg-transparent font-bold text-slate-800 dark:text-slate-200 outline-none cursor-pointer text-xs">
+              ${TRACK_CATALOG.map(c => `<option value="${c.id}" ${t.id === c.id || t.name.includes(c.name.split(' ')[0]) ? 'selected' : ''}>${c.name}</option>`).join('')}
+              ${currentUserPhone === MASTER_ADMIN && !TRACK_CATALOG.find(c => c.id === t.id) ? `<option value="${t.id || 'custom'}" selected>${t.name}</option>` : ''}
             </select>
           </td>
           <td class="py-2.5">
@@ -847,7 +867,7 @@
           </td>
           <td class="py-2.5 font-bold font-mono text-slate-800 dark:text-slate-200">${pmtDisplay}</td>
           <td class="py-2.5 text-center no-print">
-            <button onclick="removeTrackRow(${i})" title="מחק מסלול" class="text-slate-400 hover:text-red-500 transition-colors p-1 text-sm">🗑️</button>
+            <button type="button" onclick="removeTrackRow(${i})" title="מחק מסלול" class="text-slate-400 hover:text-red-500 transition-colors p-1 text-sm cursor-pointer">🗑️</button>
           </td>
         `;
         tbody.appendChild(tr);
