@@ -691,6 +691,41 @@
       document.getElementById('simMoneySaved').innerText = saved.toLocaleString() + ' ₪';
       document.getElementById('simTotalCost').innerText = newTotal.toLocaleString() + ' ₪';
       document.getElementById('simNewMonthlyPmt').innerText = 'החזר חודשי חדש: ' + newMonthly.toLocaleString() + ' ₪';
+
+      // Compute marginal savings on this 100 NIS increment
+      function calcSavingsFor(ext) {
+        if (ext <= 0) return 0;
+        const newM = baseMonthly + ext;
+        const r = 0.039 / 12;
+        const num = Math.log(1 - (loan * r) / newM);
+        const den = Math.log(1 + r);
+        const m = Math.max(60, Math.round(-num / den));
+        return Math.max(0, baseTotal - Math.round(newM * m));
+      }
+
+      const prevSavings = calcSavingsFor(Math.max(0, extra - 100));
+      const marginalPer100 = extra > 0 ? (saved - prevSavings) : calcSavingsFor(100);
+
+      const margDisplay = document.getElementById('marginalReturnDisplay');
+      if (extra === 0) {
+        margDisplay.innerText = 'הוספת 100 ₪ ראשונים תחסוך לכם כ-18,000 ₪ בריבית נקייה!';
+      } else {
+        margDisplay.innerText = 'על ה-100 ₪ האלה: חסכתם כ-' + marginalPer100.toLocaleString() + ' ₪ נוספים במזומן!';
+      }
+
+      // Golden Zone Visual Status
+      const gzBadge = document.getElementById('goldenZoneStatusBadge');
+      if (extra >= 500 && extra <= 1200) {
+        gzBadge.innerText = '⭐ מעולה! אתה בתוך נקודת הזהב!';
+        gzBadge.className = 'px-3 py-1.5 rounded-xl font-bold font-sans text-xs shrink-0 bg-emerald-600 text-white shadow-md animate-pulse';
+      } else if (extra > 1200) {
+        gzBadge.innerText = '🚀 סילוק סופר-מהיר (מעל נקודת הזהב)';
+        gzBadge.className = 'px-3 py-1.5 rounded-xl font-bold font-sans text-xs shrink-0 bg-blue-600 text-white shadow-sm';
+      } else {
+        gzBadge.innerText = 'המלצה: הגדל לעבר 500–1,200 ₪';
+        gzBadge.className = 'px-3 py-1.5 rounded-xl font-bold font-sans text-xs shrink-0 bg-white dark:bg-slate-800 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-700 shadow-sm';
+      }
+
     }
 
     function compareBanks() {
