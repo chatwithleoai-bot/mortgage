@@ -157,7 +157,15 @@
       <!-- MODE TOGGLE -->
       <div class="flex items-center justify-between bg-white dark:bg-slate-900 p-2 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm no-print">
         <span class="text-xs font-bold text-slate-600 dark:text-slate-400 pr-2">מצב חישוב:</span>
-        
+        <div class="flex gap-2">
+          <button onclick="switchMode('zuriel')" id="modeZurielBtn" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all bg-blue-600 text-white shadow-sm">
+            🏡 המשכנתא של שלי (בנק א')
+          </button>
+          <button onclick="switchMode('general')" id="modeGeneralBtn" class="px-3 py-1.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
+            🌐 סימולטור משכנתא כללית / מחזור
+          </button>
+        </div>
+      </div>
 
       <!-- MAIN INPUTS & METRICS -->
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -174,7 +182,7 @@
               <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-0.5">שווי הנכס (ערך הדירה בשוק)</label>
               <span class="block text-[11px] text-slate-400 mb-1">כמה הדירה שווה היום לפי שמאות או חוזה רכישה</span>
               <div class="relative">
-                <input type="number" id="propValueInput" value="" placeholder="0" step="50000" oninput="calculateAll()" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+                <input type="number" id="propValueInput" value="1500000" step="50000" oninput="calculateAll()" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono text-sm focus:ring-2 focus:ring-blue-500 outline-none">
                 <span class="absolute left-3 top-2.5 text-xs text-slate-400 font-bold">₪</span>
               </div>
             </div>
@@ -183,7 +191,7 @@
               <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-0.5">סך כל ההלוואה (יתרת החוב לבנק)</label>
               <span class="block text-[11px] text-slate-400 mb-1">כמה כסף נשאר לכם להחזיר בסך הכל על קרן הדירה</span>
               <div class="relative">
-                <input type="number" id="loanAmountInput" value="" placeholder="0" step="5000" oninput="calculateAll()" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+                <input type="number" id="loanAmountInput" value="715000" step="5000" oninput="calculateAll()" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono text-sm focus:ring-2 focus:ring-blue-500 outline-none">
                 <span class="absolute left-3 top-2.5 text-xs text-slate-400 font-bold">₪</span>
               </div>
             </div>
@@ -192,7 +200,7 @@
               <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-0.5">החזר חודשי (כמה יורד מהבנק בחודש)</label>
               <span class="block text-[11px] text-slate-400 mb-1">הסכום שיורד לכם מחשבון הבנק בהוראת קבע בכל חודש</span>
               <div class="relative">
-                <input type="number" id="targetPmtInput" value="" placeholder="0" step="50" oninput="calculateAll()" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+                <input type="number" id="targetPmtInput" value="4200" step="50" oninput="calculateAll()" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono text-sm focus:ring-2 focus:ring-blue-500 outline-none">
                 <span class="absolute left-3 top-2.5 text-xs text-slate-400 font-bold">₪</span>
               </div>
             </div>
@@ -202,10 +210,10 @@
               <span class="text-slate-500">אחוז מימון (LTV):</span>
               <span id="ltvBadge" class="px-2.5 py-0.5 rounded-full font-bold font-mono bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">47.7%</span>
             </div>
-            <div id="zurielStationLine" class="hidden flex items-center justify-between text-xs pt-1 border-t border-slate-100 dark:border-slate-800">
-                <span class="text-slate-500">תחנת שינוי קרובה:</span>
-                <span class="font-bold text-emerald-600 dark:text-emerald-400 font-mono">15/12/2026 (עוד שבועיים!)</span>
-              </div>
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-slate-500">תחנת שינוי קרובה:</span>
+              <span class="font-bold text-emerald-600 dark:text-emerald-400 font-mono">15/12/2026 (עוד שבועיים!)</span>
+            </div>
           </div>
         </div>
 
@@ -558,7 +566,7 @@
       userTracks.push({
         id: track.id,
         name: track.name,
-        balance: 150000,
+        balance: 100000,
         rate: track.defaultRate,
         years: track.defaultYears,
         pmtText: ''
