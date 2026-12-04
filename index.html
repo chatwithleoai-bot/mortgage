@@ -124,24 +124,6 @@
     <!-- 2. MAIN DASHBOARD (LOGGED IN) -->
     <div id="appDashboard" class="hidden space-y-6">
 
-      <!-- STATION 15/12 NOTIFICATION BANNER (FOR ZURIEL) -->
-      <div id="zurielStationBanner" class="hidden p-4 rounded-2xl bg-gradient-to-r from-emerald-50 via-teal-50 to-blue-50 dark:from-emerald-950/40 dark:via-teal-950/30 dark:to-blue-950/20 border-2 border-emerald-500/40 shadow-sm flex flex-wrap items-center justify-between gap-4 no-print">
-        <div class="space-y-1">
-          <div class="flex items-center gap-2">
-            <span class="text-lg">📉</span>
-            <span class="font-bold text-sm text-emerald-900 dark:text-emerald-200">הריבית ירדה! ההחזר החודשי שלך יורד אוטומטית ב-204 ₪ / חודש ב-15.12.2026</span>
-            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-600 text-white font-mono">חיסכון של 4,898 ₪</span>
-          </div>
-          <p class="text-xs text-slate-600 dark:text-slate-300">
-            ההחזר הנוכחי שלכם (4,241 ₪) יורד ישירות ל-<strong>4,037 ₪</strong> הודות לירידת תשואת האג"ח (מ-4.98% ל-4.22% בחלק 19).
-          </p>
-        </div>
-        <div class="text-left font-mono bg-white dark:bg-slate-900 px-4 py-2 rounded-xl border border-emerald-200 dark:border-emerald-800 shadow-sm">
-          <div class="text-[11px] text-slate-400">החזר אוטומטי מ-15/12:</div>
-          <div class="text-xl font-black text-emerald-600 dark:text-emerald-400">4,037 ₪ <span class="text-xs line-through text-slate-400">4,241 ₪</span></div>
-        </div>
-      </div>
-
       <!-- ADMIN BANNER (FOR 0539514613) -->
       <div id="adminPanelBanner" class="hidden glass p-4 rounded-2xl border border-indigo-200 dark:border-indigo-900 bg-indigo-50/50 dark:bg-indigo-950/30 flex flex-wrap items-center justify-between gap-3 no-print">
         <div class="flex items-center gap-2">
@@ -558,168 +540,34 @@
       document.getElementById('appDashboard').classList.remove('hidden');
       document.getElementById('logoutBtn').classList.remove('hidden');
 
-      const badge = document.getElementById('authStatusBadge');
-      badge.classList.remove('hidden');
-      badge.classList.add('flex');
-
-      const stationBanner = document.getElementById('zurielStationBanner');
-
       if (currentUserPhone === MASTER_ADMIN) {
-        badge.innerHTML = '<span class="px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300 font-bold text-xs font-mono">מנהל מערכת (Super Admin)</span>';
-        document.getElementById('adminPanelBanner').classList.remove('hidden');
-        if (stationBanner) stationBanner.classList.remove('hidden');
-        document.getElementById('loanAmountInput').value = 709714;
-        document.getElementById('targetPmtInput').value = 4241;
-      } else {
-        badge.innerHTML = '<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300 font-medium text-xs font-mono">מנוי מאושר ✓</span>';
-        if (stationBanner) stationBanner.classList.add('hidden');
-      }
+        // Real-time bank status: today's payment is 4,240.72. On 15/12, Part 19 rate drops from 4.98% to 4.22%, dropping payment automatically by 204 NIS to 4,037 NIS.
+        const baseReducedMonthly = 4037; // New automatic monthly payment from 15/12
+        const newMonthly = baseReducedMonthly + extra;
 
-      calculateAll();
-    }
-    function handleLogout() {
-      currentUserPhone = null;
-      document.getElementById('authScreen').classList.remove('hidden');
-      document.getElementById('appDashboard').classList.add('hidden');
-      document.getElementById('logoutBtn').classList.add('hidden');
-      document.getElementById('authStatusBadge').classList.add('hidden');
-      document.getElementById('paywallBox').classList.add('hidden');
-      document.getElementById('loginPhoneInput').value = '';
-    }
-
-    
-    function openBitApp() {
-      // 1. Copy number to clipboard automatically
-      navigator.clipboard.writeText('0539514613').then(() => {
-        // 2. Try launching Bit deep link
-        window.location.href = 'bit://pay?phone=0539514613';
-        setTimeout(() => {
-          // Fallback if not installed or desktop
-          alert('המספר 0539514613 הועתק ללוח! אם אפליקציית Bit לא נפתחה אוטומטית, פתח את Bit בטלפון והדבק את המספר להעברה.');
-        }, 1500);
-      }).catch(() => {
-        window.location.href = 'bit://';
-      });
-    }
-
-    function copyBitNumber() {
-      navigator.clipboard.writeText('0539514613').then(() => {
-        const btn = document.getElementById('copyNumBtn');
-        btn.innerText = '✓ המספר 053-9514613 הועתק בהצלחה!';
-        btn.className = 'w-full py-2 bg-emerald-50 text-emerald-700 font-bold text-xs rounded-xl border border-emerald-300 transition-all flex items-center justify-center gap-1.5';
-        setTimeout(() => {
-          btn.innerHTML = '<span>📋</span> העתק מספר טלפון להדבקה ב-Bit';
-          btn.className = 'w-full py-2 bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-300 font-medium text-xs rounded-xl border border-slate-200 dark:border-slate-600 hover:bg-slate-50 transition-all flex items-center justify-center gap-1.5';
-        }, 3000);
-      });
-    }
-
-    function sendWhatsAppApprovalRequest() {
-      const phone = currentUserPhone || document.getElementById('loginPhoneInput').value.trim();
-      const msg = encodeURIComponent(`היי צוריאל, העברתי תשלום ב-Bit עבור מספר הטלפון: ${phone}. אשמח לאישור כניסה למערכת SmartMortgage!`);
-      window.open(`https://wa.me/972539514613?text=${msg}`, '_blank');
-    }
-
-    function switchMode(mode) {
-      currentMode = mode;
-      document.getElementById('modeZurielBtn').className = mode === 'zuriel' ? 'px-3 py-1.5 rounded-xl text-xs font-bold transition-all bg-blue-600 text-white shadow-sm' : 'px-3 py-1.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all';
-      document.getElementById('modeGeneralBtn').className = mode === 'general' ? 'px-3 py-1.5 rounded-xl text-xs font-bold transition-all bg-blue-600 text-white shadow-sm' : 'px-3 py-1.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all';
-      calculateAll();
-    }
-
-    // SPITZER PMT
-    function pmt(rateMonthly, nper, pv) {
-      if (rateMonthly === 0) return pv / nper;
-      return (pv * rateMonthly) / (1 - Math.pow(1 + rateMonthly, -nper));
-    }
-
-    function calculateAll() {
-      saveUserState();
-      const loan = parseFloat(document.getElementById('loanAmountInput').value) || 715000;
-      const propVal = parseFloat(document.getElementById('propValueInput').value) || 1500000;
-
-      const ltv = ((loan / propVal) * 100).toFixed(1);
-      document.getElementById('ltvBadge').innerText = ltv + '%';
-
-      renderTracks();
-      updateSliderSim();
-      compareBanks();
-    }
-
-    function renderTracks() {
-      const tbody = document.getElementById('tracksTableBody');
-      tbody.innerHTML = '';
-
-      let tracks = [];
-      if (currentUserPhone === MASTER_ADMIN) {
-        // Specific verified portfolio for Zuriel & Hila Zadok
-        tracks = [
-          { name: 'חלק 19 (משתנה לא צמודה, עדכון 15/12)', balance: 475280, currentRate: '4.98%', newRate: '4.22%', years: '24 שנ\'', pmt: 2627 },
-          { name: 'זכאות משרד השיכון (קבועה צמודה)', balance: 222720, currentRate: '2.30%', newRate: '2.30%', years: '13 שנ\'', pmt: 1653 },
-          { name: 'מענק מותנה (צמוד 2% - נמחק)', balance: 40000, currentRate: '2.00%', newRate: '2.00%', years: 'למחיקה', pmt: 0 }
-        ];
-      } else {
-        const loan = parseFloat(document.getElementById('loanAmountInput').value) || 715000;
-        const pAmt = Math.round(loan * 0.33);
-        const kAmt = Math.round(loan * 0.33);
-        const mAmt = loan - pAmt - kAmt;
-        const pRate = Math.max(0, marketRates.prime - 0.65).toFixed(2);
-        const mRate = (marketRates.bond2 + 0.85).toFixed(2);
-
-        tracks = [
-          { name: 'פריים לא צמוד (1/3)', balance: pAmt, currentRate: pRate + '%', newRate: pRate + '%', years: '25 שנ\'', pmt: Math.round(pmt(parseFloat(pRate)/100/12, 300, pAmt)) },
-          { name: 'קל"צ - קבוע לא צמוד (1/3)', balance: kAmt, currentRate: '4.95%', newRate: '4.95%', years: '20 שנ\'', pmt: Math.round(pmt(0.0495/12, 240, kAmt)) },
-          { name: 'מל"צ - משתנה לא צמודה (1/3)', balance: mAmt, currentRate: mRate + '%', newRate: mRate + '%', years: '25 שנ\'', pmt: Math.round(pmt(parseFloat(mRate)/100/12, 300, mAmt)) }
-        ];
-      }
-
-      tracks.forEach(t => {
-        const tr = document.createElement('tr');
-        tr.className = 'hover:bg-slate-50/50 dark:hover:bg-slate-800/50 transition-colors';
-        tr.innerHTML = `
-          <td class="py-2.5 font-sans font-bold text-slate-800 dark:text-slate-200">${t.name}</td>
-          <td class="py-2.5">${t.balance.toLocaleString()} ₪</td>
-          <td class="py-2.5">${t.currentRate}</td>
-          <td class="py-2.5 text-emerald-600 dark:text-emerald-400 font-bold">${t.newRate}</td>
-          <td class="py-2.5">${t.years}</td>
-          <td class="py-2.5 font-bold">${t.pmt > 0 ? t.pmt.toLocaleString() + ' ₪' : 'מענק'}</td>
-        `;
-        tbody.appendChild(tr);
-      });
-    }
-    // SLIDER SIMULATOR (ACCURATE SPITZER)
-    function updateSliderSim() {
-      saveUserState();
-      const extra = parseInt(document.getElementById('extraPaymentSlider').value) || 0;
-      document.getElementById('sliderValDisplay').innerText = extra.toLocaleString();
-
-      if (currentUserPhone === MASTER_ADMIN) {
-        // Specific simulation for Zuriel's portfolio: extra payment targets Part 19 (24-year track)
         const bal19 = 475280;
         const r19 = 0.0422 / 12;
-        const baseMonthly19 = 2627;
-        const baseZakaot = 1653;
-        const baseTotalZuriel = (baseMonthly19 * 288) + (baseZakaot * 156);
-        const newMonthly19 = baseMonthly19 + extra;
-        const newMonthlyTotal = newMonthly19 + baseZakaot;
+        const pmt19_new = 2627 + extra;
 
         let months19 = 288;
         if (extra > 0) {
-          const num = Math.log(1 - (bal19 * r19) / newMonthly19);
+          const num = Math.log(1 - (bal19 * r19) / pmt19_new);
           const den = Math.log(1 + r19);
           months19 = Math.max(12, Math.round(-num / den));
         }
 
         const yearsNeeded = (months19 / 12).toFixed(1);
         const yearsCut = Math.max(0, ((288 - months19) / 12)).toFixed(1);
-        const newTotalZuriel = Math.round(newMonthly19 * months19) + (baseZakaot * 156);
-        const saved = Math.max(0, baseTotalZuriel - newTotalZuriel);
+
+        const baseTotal = (2627 * 288) + (1410 * 156);
+        const newTotal = (pmt19_new * months19) + (1410 * 156);
+        const saved = Math.max(0, baseTotal - newTotal);
 
         document.getElementById('simYearsCut').innerText = yearsCut > 0 ? yearsCut + ' שנים' : '0 שנים';
-        document.getElementById('simNewDuration').innerText = 'תקופה נותרת (חלק 19): ' + yearsNeeded + ' שנים';
+        document.getElementById('simNewDuration').innerText = 'תקופה נותרת: ' + yearsNeeded + ' שנים';
         document.getElementById('simMoneySaved').innerText = saved.toLocaleString() + ' ₪';
-        document.getElementById('simTotalCost').innerText = newTotalZuriel.toLocaleString() + ' ₪';
-        document.getElementById('simNewMonthlyPmt').innerText = 'החזר חודשי חדש: ' + newMonthlyTotal.toLocaleString() + ' ₪';
+        document.getElementById('simTotalCost').innerText = newTotal.toLocaleString() + ' ₪';
+        document.getElementById('simNewMonthlyPmt').innerText = 'החזר חודשי חדש: ' + Math.round(newMonthly).toLocaleString() + ' ₪' + (extra === 0 ? ' (ירד ב-204 ₪ אוטומטית!)' : '');
         return;
       }
 
