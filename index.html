@@ -590,19 +590,16 @@
       badge.classList.remove('hidden');
       badge.classList.add('flex');
 
-      const stationBanner = document.getElementById('zurielStationBanner');
       const zakaotCard = document.getElementById('zakaotInflationCard');
 
       if (currentUserPhone === MASTER_ADMIN) {
         badge.innerHTML = '<span class="px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300 font-bold text-xs font-mono">מנהל מערכת (Super Admin)</span>';
         document.getElementById('adminPanelBanner').classList.remove('hidden');
-        if (stationBanner) stationBanner.classList.remove('hidden');
         if (zakaotCard) zakaotCard.classList.remove('hidden');
         document.getElementById('loanAmountInput').value = 709714;
         document.getElementById('targetPmtInput').value = 4241;
       } else {
         badge.innerHTML = '<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300 font-medium text-xs font-mono">מנוי מאושר ✓</span>';
-        if (stationBanner) stationBanner.classList.add('hidden');
         if (zakaotCard) zakaotCard.classList.add('hidden');
       }
 
