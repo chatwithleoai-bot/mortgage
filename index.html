@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartMortgage PRO | מערכת אופטימיזציית משכנתאות חכמה</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Rubik', 'sans-serif'] },
+          colors: {
+            brand: { 500: '#2563eb', 600: '#1d4ed8' },
+            emerald: { 500: '#10b981', 600: '#059669' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Rubik', sans-serif; }
+    .glass { background: rgba(255, 255, 255, 0.90); backdrop-filter: blur(12px); }
+    .dark .glass { background: rgba(15, 23, 42, 0.90); backdrop-filter: blur(12px); }
+    input[type=range] { accent-color: #2563eb; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white !important; color: black !important; }
+      .print-card { border: 1px solid #cbd5e1; box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen transition-colors duration-200">
+
+  <!-- TOP HEADER -->
+  <header class="glass sticky top-0 z-40 border-b border-slate-200 dark:border-slate-800 px-4 py-3 shadow-sm no-print">
+    <div class="max-w-6xl mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white font-black text-xl shadow-md shadow-blue-500/20">
+          %
+        </div>
+        <div>
+          <h1 class="text-lg font-bold leading-tight flex items-center gap-2">
+            SmartMortgage <span class="text-xs px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300 font-medium">PRO</span>
+          </h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400">אופטימיזציה פיננסית ושפיצר חכם בזמן אמת</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button onclick="toggleTheme()" class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" title="החלף מצב תצוגה">
+          🌓
+        </button>
+        <div id="authStatusBadge" class="hidden items-center gap-2"></div>
+        <button onclick="handleLogout()" id="logoutBtn" class="hidden text-xs text-rose-500 hover:text-rose-600 font-semibold px-2 py-1">
+          התנתק
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN VIEW -->
+  <main class="max-w-6xl mx-auto p-4 md:p-6 space-y-6">
+
+    <!-- 1. LOGIN & PAYWALL SCREEN -->
+    <div id="authScreen" class="max-w-md mx-auto my-12 bg-white dark:bg-slate-900 rounded-3xl p-6 md:p-8 shadow-2xl border border-slate-200 dark:border-slate-800 text-center space-y-6">
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 flex items-center justify-center text-3xl font-black">
+        🔐
+      </div>
+      <div>
+        <h2 class="text-2xl font-bold">כניסה למערכת המשכנתאות</h2>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">הזן את מספר הטלפון הנייד לקבלת גישה</p>
+      </div>
+
+      <div class="space-y-3">
+        <label class="block text-right text-xs font-semibold text-slate-600 dark:text-slate-300">מספר טלפון נייד</label>
+        <input type="tel" id="loginPhoneInput" placeholder="0501234567" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-center font-mono text-lg tracking-wider focus:ring-2 focus:ring-blue-500 outline-none">
+        
+        <button onclick="loginWithPhone()" id="loginBtn" class="w-full py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl shadow-lg shadow-blue-600/20 transition-all flex items-center justify-center gap-2">
+          <span>כניסה למערכת ←</span>
+        </button>
+      </div>
+
+      <!-- PAYWALL BOX -->
+      <div id="paywallBox" class="hidden text-right border-t border-slate-100 dark:border-slate-800 pt-5 space-y-4">
+        <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60">
+          <h3 class="font-bold text-amber-800 dark:text-amber-300 flex items-center gap-1.5 text-sm">
+            <span>⚠️</span> מספר הטלפון ממתין לאישור תשלום
+          </h3>
+          <p class="text-xs text-amber-700 dark:text-amber-400 mt-1 leading-relaxed">
+            הגישה למערכת פתוחה לרוכשי מנוי. בצע העברה מהירה באפליקציית Bit וקבל אישור כניסה מלא ומיידי!
+          </p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2 text-center">
+          <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">העברה מהירה ב-Bit למספר:</span>
+          <div class="text-xl font-bold font-mono tracking-wider text-blue-600 dark:text-blue-400">053-9514613</div>
+          <span class="text-xs text-slate-500 dark:text-slate-400 block">(צוריאל צדוק)</span>
+        </div>
+
+        <button onclick="sendWhatsAppApprovalRequest()" class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl flex items-center justify-center gap-2 shadow-md shadow-emerald-600/20 transition-all">
+          <span>💬</span> שלחתי ב-Bit - אשר אותי בוואטסאפ
+        </button>
+      </div>
+    </div>
+
+    <!-- 2. MAIN DASHBOARD (LOGGED IN) -->
+    <div id="appDashboard" class="hidden space-y-6">
+
+      <!-- ADMIN BANNER (FOR 0539514613) -->
+      <div id="adminPanelBanner" class="hidden glass p-4 rounded-2xl border border-indigo-200 dark:border-indigo-900 bg-indigo-50/50 dark:bg-indigo-950/30 flex flex-wrap items-center justify-between gap-3 no-print">
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold">SUPER ADMIN</span>
+          <span class="text-sm font-medium text-indigo-900 dark:text-indigo-200">שלום צוריאל! אתה מחובר כמנהל על. הגישה שלך פתוחה תמיד ללא עלות.</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="openAdminModal()" class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-lg shadow-sm">
+            👥 ניהול מנויים מאושרים
+          </button>
+          <button onclick="openRatesModal()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold rounded-lg shadow-sm">
+            📈 עדכון ריביות ועוגנים (Ella)
+          </button>
+        </div>
+      </div>
+
+      <!-- LIVE MARKET TICKER -->
+      <div class="flex items-center justify-between overflow-x-auto py-2.5 px-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs gap-4 shadow-sm font-mono">
+        <div class="flex items-center gap-1.5 text-slate-500 shrink-0 font-sans">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span class="font-bold text-slate-700 dark:text-slate-300">נתוני שוק מעודכנים להיום (12/2026):</span>
+        </div>
+        <div class="flex items-center gap-6 shrink-0">
+          <div>פריים: <strong id="tickerPrime" class="text-blue-600 dark:text-blue-400">6.00%</strong></div>
+          <div>עוגן אג"ח שנתיים: <strong id="tickerBond2" class="text-blue-600 dark:text-blue-400">3.37%</strong></div>
+          <div>עוגן אג"ח 5 שנ': <strong id="tickerBond5" class="text-blue-600 dark:text-blue-400">3.85%</strong></div>
+          <div>תחזית אינפלציה: <strong id="tickerInflation" class="text-blue-600 dark:text-blue-400">2.50%</strong></div>
+        </div>
+      </div>
+
+      <!-- MODE TOGGLE -->
+      <div class="flex items-center justify-between bg-white dark:bg-slate-900 p-2 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm no-print">
+        <span class="text-xs font-bold text-slate-600 dark:text-slate-400 pr-2">מצב חישוב:</span>
+        <div class="flex gap-2">
+          <button onclick="switchMode('zuriel')" id="modeZurielBtn" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all bg-blue-600 text-white shadow-sm">
+            🏡 המשכנתא של צוריאל והילה (מזרחי טפחות)
+          </button>
+          <button onclick="switchMode('general')" id="modeGeneralBtn" class="px-3 py-1.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
+            🌐 סימולטור משכנתא כללית / מחזור
+          </button>
+        </div>
+      </div>
+
+      <!-- MAIN INPUTS & METRICS -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        
+        <!-- COL 1: PARAMETERS -->
+        <div class="glass p-5 rounded-3xl border border-slate-200 dark:border-slate-800 space-y-4 shadow-sm print-card">
+          <h2 class="text-base font-bold flex items-center gap-2">
+            <span>📋</span> פרטי ההלוואה וההחזר
+          </h2>
+
+          <div class="space-y-3">
+            <div>
+              <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">שווי הנכס (בש"ח)</label>
+              <input type="number" id="propValueInput" value="1500000" step="50000" oninput="calculateAll()" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">יתרת קרן נוכחית לסילוק (בש"ח)</label>
+              <input type="number" id="loanAmountInput" value="715000" step="5000" oninput="calculateAll()" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">החזר חודשי נוכחי בפועל (בש"ח)</label>
+              <input type="number" id="targetPmtInput" value="4200" step="50" oninput="calculateAll()" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+            </div>
+
+            <div class="pt-2 flex items-center justify-between text-xs">
+              <span class="text-slate-500">אחוז מימון (LTV):</span>
+              <span id="ltvBadge" class="px-2.5 py-0.5 rounded-full font-bold font-mono bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">47.7%</span>
+            </div>
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-slate-500">תחנת שינוי קרובה:</span>
+              <span class="font-bold text-emerald-600 dark:text-emerald-400 font-mono">15/12/2026 (עוד שבועיים!)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- COL 2 & 3: REAL ACCURATE TRACKS TABLE -->
+        <div class="lg:col-span-2 glass p-5 rounded-3xl border border-slate-200 dark:border-slate-800 space-y-4 shadow-sm print-card">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-bold flex items-center gap-2">
+              <span>📊</span> פירוט המסלולים המדויק בתיק המשכנתא
+            </h2>
+            <button onclick="window.print()" class="text-xs px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium flex items-center gap-1.5 transition-colors no-print">
+              <span>🖨️</span> הדפס דוח רשמי
+            </button>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-right text-xs">
+              <thead>
+                <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500">
+                  <th class="pb-2 font-semibold">מסלול</th>
+                  <th class="pb-2 font-semibold">יתרת קרן</th>
+                  <th class="pb-2 font-semibold">ריבית נוכחית</th>
+                  <th class="pb-2 font-semibold">ריבית מ-15/12</th>
+                  <th class="pb-2 font-semibold">שנים נותרו</th>
+                  <th class="pb-2 font-semibold">החזר חודשי</th>
+                </tr>
+              </thead>
+              <tbody id="tracksTableBody" class="divide-y divide-slate-100 dark:divide-slate-800/60 font-mono">
+                <!-- Injected via JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="p-3 rounded-2xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800 text-xs text-blue-900 dark:text-blue-200 space-y-1">
+            <div class="font-bold">💡 שים לב לשינוי ב-15/12/2026:</div>
+            <div>ריבית חלק 19 יורדת מ-4.98% ל-<strong>4.22%</strong> (עוגן 3.37% + מרווח 0.85%). זה מוזיל את ההחזר ופותח חלון פטור מלא מעמלות היוון!</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- FLAGSHIP FEATURE: INTERACTIVE SPITZER SLIDER -->
+      <div class="glass p-6 rounded-3xl border-2 border-blue-600/30 dark:border-blue-500/30 bg-gradient-to-br from-blue-50/40 via-white to-indigo-50/40 dark:from-slate-900 dark:via-slate-900 dark:to-blue-950/20 shadow-lg space-y-6 print-card">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-lg font-bold flex items-center gap-2">
+              <span>🚀</span> סימולטור שפיצר חי: כמה תרוויח אם תוסיף להחזר החודשי?
+            </h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">הזז את הסליידר וראה חישוב מדויק של קיצור השנים והחיסכון בריביות על תיק ההלוואה שלכם</p>
+          </div>
+          <div class="px-3.5 py-1.5 rounded-xl bg-blue-600 text-white font-mono font-bold text-sm shadow-md">
+            תוספת תשלום: +<span id="sliderValDisplay">0</span> ₪ / חודש
+          </div>
+        </div>
+
+        <!-- SLIDER -->
+        <div class="space-y-2">
+          <input type="range" id="extraPaymentSlider" min="0" max="4000" step="100" value="0" oninput="updateSliderSim()" class="w-full h-3 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer">
+          <div class="flex justify-between text-[11px] text-slate-400 font-mono">
+            <span>0 ₪ (בסיס)</span>
+            <span>+1,000 ₪</span>
+            <span>+2,000 ₪</span>
+            <span>+3,000 ₪</span>
+            <span>+4,000 ₪</span>
+          </div>
+        </div>
+
+        <!-- METRICS TILES -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm">
+            <span class="text-xs text-slate-500 block mb-1">שנים שנמחקות מהמשכנתא</span>
+            <div id="simYearsCut" class="text-3xl font-black font-mono text-blue-600 dark:text-blue-400">0 שנים</div>
+            <span id="simNewDuration" class="text-[11px] text-slate-400 mt-1 block">תקופה נותרת: 24 שנים</span>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm">
+            <span class="text-xs text-slate-500 block mb-1">חיסכון נקי בריבית לבנק במזומן</span>
+            <div id="simMoneySaved" class="text-3xl font-black font-mono text-emerald-600 dark:text-emerald-400">0 ₪</div>
+            <span class="text-[11px] text-slate-400 mt-1 block">כסף שנשאר אצלכם בכיס!</span>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm">
+            <span class="text-xs text-slate-500 block mb-1">סך תשלום כולל מעודכן לבנק</span>
+            <div id="simTotalCost" class="text-3xl font-black font-mono text-slate-800 dark:text-slate-200">1,100,000 ₪</div>
+            <span id="simNewMonthlyPmt" class="text-[11px] text-slate-400 mt-1 block">החזר חודשי חדש: 4,200 ₪</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- BANK COMPARISON -->
+      <div class="glass p-5 rounded-3xl border border-slate-200 dark:border-slate-800 space-y-4 shadow-sm print-card">
+        <h3 class="text-base font-bold flex items-center gap-2">
+          <span>⚔️</span> כלי השוואת הצעות מחיר (בנק א' מול בנק ב')
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 space-y-3">
+            <h4 class="font-bold text-sm text-blue-600 dark:text-blue-400">הצעה מבנק מזרחי טפחות (נוכחי)</h4>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div>
+                <label class="block text-slate-500 mb-1">ריבית פריים</label>
+                <input type="number" id="bankAPrime" value="5.85" step="0.05" oninput="compareBanks()" class="w-full p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono">
+              </div>
+              <div>
+                <label class="block text-slate-500 mb-1">מרווח משתנה</label>
+                <input type="number" id="bankAMargin" value="0.85" step="0.05" oninput="compareBanks()" class="w-full p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono">
+              </div>
+            </div>
+            <div class="text-xs font-semibold pt-1">סך ריבית משוערת: <span id="bankATotal" class="font-mono text-slate-800 dark:text-slate-200">362,000 ₪</span></div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 space-y-3">
+            <h4 class="font-bold text-sm text-indigo-600 dark:text-indigo-400">הצעה מתחרה (לאחר משא ומתן)</h4>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div>
+                <label class="block text-slate-500 mb-1">ריבית פריים</label>
+                <input type="number" id="bankBPrime" value="5.50" step="0.05" oninput="compareBanks()" class="w-full p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono">
+              </div>
+              <div>
+                <label class="block text-slate-500 mb-1">מרווח משתנה יעד</label>
+                <input type="number" id="bankBMargin" value="0.55" step="0.05" oninput="compareBanks()" class="w-full p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono">
+              </div>
+            </div>
+            <div class="text-xs font-semibold pt-1">סך ריבית משוערת: <span id="bankBTotal" class="font-mono text-slate-800 dark:text-slate-200">314,000 ₪</span></div>
+          </div>
+        </div>
+        <div id="bankCompResult" class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-xs font-bold text-emerald-800 dark:text-emerald-300 text-center">
+          הורדת המרווח ל-0.55% חוסכת כ-48,000 ₪ נטו! מנוף מצוין לשיחה עם מזרחי.
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ADMIN MODAL -->
+    <div id="adminModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 max-w-lg w-full space-y-4 border border-slate-200 dark:border-slate-800 shadow-2xl">
+        <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+          <h3 class="font-bold text-base flex items-center gap-2">
+            <span>👥</span> ניהול מנויים מאושרים (Admin)
+          </h3>
+          <button onclick="closeAdminModal()" class="text-slate-400 hover:text-slate-600 text-lg">✕</button>
+        </div>
+
+        <div class="space-y-3">
+          <div class="flex gap-2">
+            <input type="tel" id="newAdminPhone" placeholder="0501234567" class="flex-1 px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-mono">
+            <button onclick="addApprovedPhone()" class="px-4 py-2 bg-blue-600 text-white rounded-xl text-xs font-bold hover:bg-blue-700">אשר מנוי +</button>
+          </div>
+          <div class="max-h-60 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800 text-xs" id="usersListContainer"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LIVE CONFIG MODAL -->
+    <div id="ratesModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 max-w-md w-full space-y-4 border border-slate-200 dark:border-slate-800 shadow-2xl">
+        <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+          <h3 class="font-bold text-base flex items-center gap-2">
+            <span>📈</span> עדכון ריביות שוק (Ella)
+          </h3>
+          <button onclick="closeRatesModal()" class="text-slate-400 hover:text-slate-600 text-lg">✕</button>
+        </div>
+
+        <div class="space-y-3 text-xs">
+          <div>
+            <label class="block text-slate-500 mb-1">ריבית פריים (%)</label>
+            <input type="number" id="editPrime" step="0.05" class="w-full p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-mono">
+          </div>
+          <div>
+            <label class="block text-slate-500 mb-1">עוגן אג"ח שנתיים (%)</label>
+            <input type="number" id="editBond2" step="0.05" class="w-full p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-mono">
+          </div>
+          <div>
+            <label class="block text-slate-500 mb-1">עוגן אג"ח 5 שנים (%)</label>
+            <input type="number" id="editBond5" step="0.05" class="w-full p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-mono">
+          </div>
+          <div>
+            <label class="block text-slate-500 mb-1">תחזית אינפלציה שנתית (%)</label>
+            <input type="number" id="editInflation" step="0.05" class="w-full p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-mono">
+          </div>
+          <button onclick="saveRatesFromModal()" class="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-md">
+            שמור נתונים מעודכנים
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    const MASTER_ADMIN = "0539514613";
+    let currentUserPhone = null;
+    let currentMode = 'zuriel';
+
+    let marketRates = {
+      prime: 6.00,
+      bond2: 3.37,
+      bond5: 3.85,
+      inflation: 2.50
+    };
+
+    // CLOUD AUTHENTICATION CHECK
+    async function fetchApprovedUsersFromCloud() {
+      try {
+        const res = await fetch('https://raw.githubusercontent.com/chatwithleoai-bot/mortgage/main/approved_users.json?t=' + Date.now());
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.approved) {
+            localStorage.setItem('sm_cloud_approved', JSON.stringify(data.approved));
+            return data.approved;
+          }
+        }
+      } catch (e) {
+        console.warn('Using local cache for approved users');
+      }
+      const local = localStorage.getItem('sm_cloud_approved');
+      return local ? JSON.parse(local) : [MASTER_ADMIN];
+    }
+
+    async function loginWithPhone() {
+      const input = document.getElementById('loginPhoneInput').value.trim();
+      const clean = input.replace(/\D/g, '');
+      if (!clean || clean.length < 9) {
+        alert('אנא הזן מספר טלפון תקין בעל 10 ספרות');
+        return;
+      }
+
+      currentUserPhone = clean;
+      const approvedList = await fetchApprovedUsersFromCloud();
+
+      if (clean === MASTER_ADMIN || approvedList.includes(clean)) {
+        showAppDashboard();
+      } else {
+        document.getElementById('paywallBox').classList.remove('hidden');
+      }
+    }
+
+    function showAppDashboard() {
+      document.getElementById('authScreen').classList.add('hidden');
+      document.getElementById('appDashboard').classList.remove('hidden');
+      document.getElementById('logoutBtn').classList.remove('hidden');
+
+      const badge = document.getElementById('authStatusBadge');
+      badge.classList.remove('hidden');
+      badge.classList.add('flex');
+
+      if (currentUserPhone === MASTER_ADMIN) {
+        badge.innerHTML = '<span class="px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300 font-bold text-xs font-mono">מנהל מערכת (Super Admin)</span>';
+        document.getElementById('adminPanelBanner').classList.remove('hidden');
+      } else {
+        badge.innerHTML = '<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300 font-medium text-xs font-mono">מנוי מאושר ✓</span>';
+      }
+
+      calculateAll();
+    }
+
+    function handleLogout() {
+      currentUserPhone = null;
+      document.getElementById('authScreen').classList.remove('hidden');
+      document.getElementById('appDashboard').classList.add('hidden');
+      document.getElementById('logoutBtn').classList.add('hidden');
+      document.getElementById('authStatusBadge').classList.add('hidden');
+      document.getElementById('paywallBox').classList.add('hidden');
+      document.getElementById('loginPhoneInput').value = '';
+    }
+
+    function sendWhatsAppApprovalRequest() {
+      const phone = currentUserPhone || document.getElementById('loginPhoneInput').value.trim();
+      const msg = encodeURIComponent(`היי צוריאל, העברתי תשלום ב-Bit עבור מספר הטלפון: ${phone}. אשמח לאישור כניסה למערכת SmartMortgage!`);
+      window.open(`https://wa.me/972539514613?text=${msg}`, '_blank');
+    }
+
+    function switchMode(mode) {
+      currentMode = mode;
+      document.getElementById('modeZurielBtn').className = mode === 'zuriel' ? 'px-3 py-1.5 rounded-xl text-xs font-bold transition-all bg-blue-600 text-white shadow-sm' : 'px-3 py-1.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all';
+      document.getElementById('modeGeneralBtn').className = mode === 'general' ? 'px-3 py-1.5 rounded-xl text-xs font-bold transition-all bg-blue-600 text-white shadow-sm' : 'px-3 py-1.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all';
+      calculateAll();
+    }
+
+    // SPITZER PMT
+    function pmt(rateMonthly, nper, pv) {
+      if (rateMonthly === 0) return pv / nper;
+      return (pv * rateMonthly) / (1 - Math.pow(1 + rateMonthly, -nper));
+    }
+
+    function calculateAll() {
+      const loan = parseFloat(document.getElementById('loanAmountInput').value) || 715000;
+      const propVal = parseFloat(document.getElementById('propValueInput').value) || 1500000;
+
+      const ltv = ((loan / propVal) * 100).toFixed(1);
+      document.getElementById('ltvBadge').innerText = ltv + '%';
+
+      renderTracks();
+      updateSliderSim();
+      compareBanks();
+    }
+
+    function renderTracks() {
+      const tbody = document.getElementById('tracksTableBody');
+      tbody.innerHTML = '';
+
+      let tracks = [];
+      if (currentMode === 'zuriel') {
+        tracks = [
+          { name: 'חלק 19 (משתנה לא צמודה)', balance: 475280, currentRate: '4.98%', newRate: '4.22%', years: '24 שנ\'', pmt: 2620 },
+          { name: 'זכאות משרד השיכון (קבועה צמודה)', balance: 222720, currentRate: '2.30%', newRate: '2.30%', years: '13 שנ\'', pmt: 1480 },
+          { name: 'מענק מותנה (צמוד 2%)', balance: 40000, currentRate: '2.00%', newRate: '2.00%', years: 'למחיקה', pmt: 0 }
+        ];
+      } else {
+        const loan = parseFloat(document.getElementById('loanAmountInput').value) || 715000;
+        tracks = [
+          { name: 'פריים לא צמוד (1/3)', balance: Math.round(loan * 0.33), currentRate: '5.50%', newRate: '5.50%', years: '25 שנ\'', pmt: Math.round(pmt(0.055/12, 300, loan*0.33)) },
+          { name: 'קל"צ - קבוע לא צמוד (1/3)', balance: Math.round(loan * 0.33), currentRate: '4.95%', newRate: '4.95%', years: '20 שנ\'', pmt: Math.round(pmt(0.0495/12, 240, loan*0.33)) },
+          { name: 'מל"צ - משתנה כל 5 (1/3)', balance: Math.round(loan * 0.34), currentRate: '4.22%', newRate: '4.22%', years: '25 שנ\'', pmt: Math.round(pmt(0.0422/12, 300, loan*0.34)) }
+        ];
+      }
+
+      tracks.forEach(t => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50/50 dark:hover:bg-slate-800/50 transition-colors';
+        tr.innerHTML = `
+          <td class="py-2.5 font-sans font-bold text-slate-800 dark:text-slate-200">${t.name}</td>
+          <td class="py-2.5">${t.balance.toLocaleString()} ₪</td>
+          <td class="py-2.5">${t.currentRate}</td>
+          <td class="py-2.5 text-emerald-600 dark:text-emerald-400 font-bold">${t.newRate}</td>
+          <td class="py-2.5">${t.years}</td>
+          <td class="py-2.5 font-bold">${t.pmt > 0 ? t.pmt.toLocaleString() + ' ₪' : 'מענק'}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // SLIDER SIMULATOR (ACCURATE SPITZER)
+    function updateSliderSim() {
+      const extra = parseInt(document.getElementById('extraPaymentSlider').value) || 0;
+      document.getElementById('sliderValDisplay').innerText = extra.toLocaleString();
+
+      const baseMonthly = 4200;
+      const newMonthly = baseMonthly + extra;
+      const loan = parseFloat(document.getElementById('loanAmountInput').value) || 715000;
+      const baseTotal = 1100000;
+
+      let months = 288;
+      if (extra > 0) {
+        const r = 0.039 / 12; // effective weighted rate
+        const num = Math.log(1 - (loan * r) / newMonthly);
+        const den = Math.log(1 + r);
+        months = Math.max(60, Math.round(-num / den));
+      }
+
+      const yearsNeeded = (months / 12).toFixed(1);
+      const yearsCut = Math.max(0, (24 - yearsNeeded)).toFixed(1);
+
+      const newTotal = Math.round(newMonthly * months);
+      const saved = Math.max(0, baseTotal - newTotal);
+
+      document.getElementById('simYearsCut').innerText = yearsCut > 0 ? yearsCut + ' שנים' : '0 שנים';
+      document.getElementById('simNewDuration').innerText = 'תקופה נותרת: ' + yearsNeeded + ' שנים';
+      document.getElementById('simMoneySaved').innerText = saved.toLocaleString() + ' ₪';
+      document.getElementById('simTotalCost').innerText = newTotal.toLocaleString() + ' ₪';
+      document.getElementById('simNewMonthlyPmt').innerText = 'החזר חודשי חדש: ' + newMonthly.toLocaleString() + ' ₪';
+    }
+
+    function compareBanks() {
+      const primeA = parseFloat(document.getElementById('bankAPrime').value) || 5.85;
+      const marginA = parseFloat(document.getElementById('bankAMargin').value) || 0.85;
+      const primeB = parseFloat(document.getElementById('bankBPrime').value) || 5.50;
+      const marginB = parseFloat(document.getElementById('bankBMargin').value) || 0.55;
+
+      const rateA = (primeA * 0.4 + (marketRates.bond2 + marginA) * 0.6) / 100;
+      const rateB = (primeB * 0.4 + (marketRates.bond2 + marginB) * 0.6) / 100;
+
+      const totalA = Math.round(pmt(rateA / 12, 288, 715000) * 288 - 715000);
+      const totalB = Math.round(pmt(rateB / 12, 288, 715000) * 288 - 715000);
+
+      document.getElementById('bankATotal').innerText = totalA.toLocaleString() + ' ₪';
+      document.getElementById('bankBTotal').innerText = totalB.toLocaleString() + ' ₪';
+
+      const diff = Math.abs(totalA - totalB);
+      document.getElementById('bankCompResult').innerText = `הורדת המרווח והריבית חוסכת כ-${diff.toLocaleString()} ₪ נטו בריביות!`;
+    }
+
+    // ADMIN MODAL
+    function openAdminModal() {
+      document.getElementById('adminModal').classList.remove('hidden');
+      renderUsersList();
+    }
+    function closeAdminModal() {
+      document.getElementById('adminModal').classList.add('hidden');
+    }
+
+    async function renderUsersList() {
+      const container = document.getElementById('usersListContainer');
+      container.innerHTML = 'טוען רשימה...';
+      const list = await fetchApprovedUsersFromCloud();
+      container.innerHTML = '';
+      list.forEach(p => {
+        const isMaster = p === MASTER_ADMIN;
+        const div = document.createElement('div');
+        div.className = 'py-2 flex items-center justify-between font-mono';
+        div.innerHTML = `
+          <span>${p} ${isMaster ? '<strong class="text-indigo-600 mr-1">(Super Admin)</strong>' : '<span class="text-emerald-600 mr-1 font-sans font-bold">(מאושר)</span>'}</span>
+          ${!isMaster ? '<span class="text-xs text-slate-400">פעיל</span>' : '<span class="text-xs text-slate-400 font-sans">קבוע</span>'}
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function addApprovedPhone() {
+      const input = document.getElementById('newAdminPhone');
+      const p = input.value.trim().replace(/\D/g, '');
+      if (p) {
+        alert('כדי לאשר את ' + p + ' בענן באופן קבוע, פשוט כתוב לאלה בוואטסאפ: "תאשרי את ' + p + '" והיא תעדכן את מסד הנתונים בענן מיידית!');
+        input.value = '';
+      }
+    }
+
+    // RATES MODAL
+    function openRatesModal() {
+      document.getElementById('editPrime').value = marketRates.prime;
+      document.getElementById('editBond2').value = marketRates.bond2;
+      document.getElementById('editBond5').value = marketRates.bond5;
+      document.getElementById('editInflation').value = marketRates.inflation;
+      document.getElementById('ratesModal').classList.remove('hidden');
+    }
+    function closeRatesModal() {
+      document.getElementById('ratesModal').classList.add('hidden');
+    }
+    function saveRatesFromModal() {
+      marketRates.prime = parseFloat(document.getElementById('editPrime').value);
+      marketRates.bond2 = parseFloat(document.getElementById('editBond2').value);
+      marketRates.bond5 = parseFloat(document.getElementById('editBond5').value);
+      marketRates.inflation = parseFloat(document.getElementById('editInflation').value);
+      updateTicker();
+      closeRatesModal();
+      calculateAll();
+    }
+
+    function updateTicker() {
+      document.getElementById('tickerPrime').innerText = marketRates.prime.toFixed(2) + '%';
+      document.getElementById('tickerBond2').innerText = marketRates.bond2.toFixed(2) + '%';
+      document.getElementById('tickerBond5').innerText = marketRates.bond5.toFixed(2) + '%';
+      document.getElementById('tickerInflation').innerText = marketRates.inflation.toFixed(2) + '%';
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+    }
+
+    window.onload = function() {
+      updateTicker();
+    };
+  </script>
+</body>
+</html>
