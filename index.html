@@ -100,6 +100,7 @@
           <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">העברה מהירה ב-Bit למספר:</span>
           <div class="text-xl font-bold font-mono tracking-wider text-blue-600 dark:text-blue-400">053-9514613</div>
           <span class="text-xs text-slate-500 dark:text-slate-400 block">(צוריאל צדוק)</span>
+          <div class="mt-2 text-[10px] text-slate-400 font-mono">מזהה מכשיר זה: <strong id="displayDevId" class="text-blue-500"></strong></div>
         </div>
 
         <button onclick="sendWhatsAppApprovalRequest()" class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl flex items-center justify-center gap-2 shadow-md shadow-emerald-600/20 transition-all">
@@ -436,6 +437,19 @@
 
   <script>
     const MASTER_ADMIN = "0539514613";
+
+    // DEVICE BINDING LOGIC (OPTION 2)
+    function getOrCreateDeviceId() {
+      let id = localStorage.getItem('sm_device_fingerprint');
+      if (!id) {
+        id = 'DEV-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+        localStorage.setItem('sm_device_fingerprint', id);
+      }
+      return id;
+    }
+
+    const currentDeviceId = getOrCreateDeviceId();
+
     let currentUserPhone = null;
     let currentMode = 'zuriel';
 
@@ -540,7 +554,7 @@
 
     function sendWhatsAppApprovalRequest() {
       const phone = currentUserPhone || document.getElementById('loginPhoneInput').value.trim();
-      const msg = encodeURIComponent(`היי צוריאל, העברתי תשלום ב-Bit עבור מספר הטלפון: ${phone}. אשמח לאישור כניסה למערכת SmartMortgage!`);
+      const msg = encodeURIComponent(`היי צוריאל, העברתי תשלום ב-Bit עבור מספר: ${phone} (קוד מכשיר אישי: ${currentDeviceId}). אשמח לאישור כניסה למערכת!`);
       window.open(`https://wa.me/972539514613?text=${msg}`, '_blank');
     }
 
@@ -724,6 +738,7 @@
     }
 
     window.onload = function() {
+      if(document.getElementById('displayDevId')) document.getElementById('displayDevId').innerText = currentDeviceId;
       restoreUserState();
       updateTicker();
     };
