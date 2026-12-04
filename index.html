@@ -248,6 +248,21 @@
             </table>
           </div>
 
+          <!-- TRACK ACTIONS: ADD TRACK & CATALOG PICKER -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100 dark:border-slate-800 no-print">
+            <div class="flex items-center gap-2">
+              <button onclick="addTrackRow()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-sm flex items-center gap-1.5 transition-all">
+                <span>➕</span> הוסף מסלול לתמהיל
+              </button>
+              <button onclick="loadSampleTracks()" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-medium transition-all">
+                🔄 אפס לתמהיל לדוגמה
+              </button>
+            </div>
+            <div class="text-[11px] text-slate-400">
+              💡 טיפ: ניתן לערוך ישירות את הסכום, הריבית והשנים בכל מסלול.
+            </div>
+          </div>
+
           
         </div>
 
@@ -582,139 +597,10 @@
     }
 
     function showAppDashboard() {
+      initUserTracks();
       document.getElementById('authScreen').classList.add('hidden');
       document.getElementById('appDashboard').classList.remove('hidden');
       document.getElementById('logoutBtn').classList.remove('hidden');
-
-      const badge = document.getElementById('authStatusBadge');
-      badge.classList.remove('hidden');
-      badge.classList.add('flex');
-
-      const zakaotCard = document.getElementById('zakaotInflationCard');
-
-      if (currentUserPhone === MASTER_ADMIN) {
-        badge.innerHTML = '<span class="px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300 font-bold text-xs font-mono">מנהל מערכת (Super Admin)</span>';
-        document.getElementById('adminPanelBanner').classList.remove('hidden');
-        if (zakaotCard) zakaotCard.classList.remove('hidden');
-        document.getElementById('loanAmountInput').value = 709714;
-        document.getElementById('targetPmtInput').value = 4241;
-      } else {
-        badge.innerHTML = '<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300 font-medium text-xs font-mono">מנוי מאושר ✓</span>';
-        if (zakaotCard) zakaotCard.classList.add('hidden');
-      }
-
-      calculateAll();
-    }
-
-    function handleLogout() {
-      currentUserPhone = null;
-      document.getElementById('authScreen').classList.remove('hidden');
-      document.getElementById('appDashboard').classList.add('hidden');
-      document.getElementById('logoutBtn').classList.add('hidden');
-      document.getElementById('authStatusBadge').classList.add('hidden');
-      document.getElementById('paywallBox').classList.add('hidden');
-      document.getElementById('loginPhoneInput').value = '';
-    }
-
-    function openBitApp() {
-      navigator.clipboard.writeText('0539514613').then(() => {
-        window.location.href = 'bit://pay?phone=0539514613';
-        setTimeout(() => {
-          document.getElementById('bitFallbackNotice').classList.remove('hidden');
-        }, 1500);
-      });
-    }
-
-    function copyBitNumber() {
-      navigator.clipboard.writeText('0539514613').then(() => {
-        const btn = document.getElementById('copyBitBtn');
-        btn.innerText = 'המספר הועתק! ✓';
-        btn.classList.add('bg-emerald-600', 'text-white');
-        setTimeout(() => {
-          btn.innerText = 'העתק מספר ל-Bit: 053-9514613';
-          btn.classList.remove('bg-emerald-600', 'text-white');
-        }, 2000);
-      });
-    }
-
-    function sendWhatsAppApprovalRequest() {
-      const phone = document.getElementById('loginPhoneInput').value.trim();
-      const clean = phone.replace(/\D/g, '');
-      const msg = encodeURIComponent('שלום צוריאל, שילמתי 12 ₪ בביט עבור מנוי למחשבון המשכנתאות. מספר הטלפון שלי לכניסה: ' + clean);
-      window.open('https://wa.me/972539514613?text=' + msg, '_blank');
-    }
-
-    function switchMode(mode) {
-      currentMode = mode;
-      saveUserState();
-      calculateAll();
-    }
-
-    function pmt(rateMonthly, nper, pv) {
-      if (rateMonthly === 0) return pv / nper;
-      return (pv * rateMonthly) / (1 - Math.pow(1 + rateMonthly, -nper));
-    }
-
-    function calculateAll() {
-      saveUserState();
-      const loan = parseFloat(document.getElementById('loanAmountInput').value) || 715000;
-      const propVal = parseFloat(document.getElementById('propValueInput').value) || 1500000;
-
-      const ltv = ((loan / propVal) * 100).toFixed(1);
-      document.getElementById('ltvBadge').innerText = ltv + '%';
-
-      renderTracks();
-      updateSliderSim();
-      compareBanks();
-    }
-
-    function renderTracks() {
-      const tbody = document.getElementById('tracksTableBody');
-      tbody.innerHTML = '';
-
-      let tracks = [];
-      if (currentUserPhone === MASTER_ADMIN) {
-        // Specific verified portfolio for Zuriel & Hila Zadok
-        tracks = [
-          { name: 'חלק 19 (משתנה לא צמודה, עדכון 15/12)', balance: 475280, currentRate: '4.98%', newRate: '4.22%', years: '24 שנ\'', pmt: '2,627 ₪ (יורד ב-204 ₪)' },
-          { name: 'זכאות משרד השיכון (קבועה צמודה)', balance: 222720, currentRate: '2.30%', newRate: '2.30%', years: '13 שנ\'', pmt: '1,410 ₪' },
-          { name: 'מענק מותנה (צמוד 2% - נמחק)', balance: 40000, currentRate: '2.00%', newRate: '2.00%', years: 'למחיקה', pmt: 'מענק' }
-        ];
-      } else {
-        const loan = parseFloat(document.getElementById('loanAmountInput').value) || 715000;
-        const pAmt = Math.round(loan * 0.33);
-        const kAmt = Math.round(loan * 0.33);
-        const mAmt = loan - pAmt - kAmt;
-        const pRate = Math.max(0, marketRates.prime - 0.65).toFixed(2);
-        const mRate = (marketRates.bond2 + 0.85).toFixed(2);
-
-        tracks = [
-          { name: 'פריים לא צמוד (1/3)', balance: pAmt, currentRate: pRate + '%', newRate: pRate + '%', years: '25 שנ\'', pmt: Math.round(pmt(parseFloat(pRate)/100/12, 300, pAmt)) },
-          { name: 'קל"צ - קבוע לא צמוד (1/3)', balance: kAmt, currentRate: '4.95%', newRate: '4.95%', years: '20 שנ\'', pmt: Math.round(pmt(0.0495/12, 240, kAmt)) },
-          { name: 'מל"צ - משתנה לא צמודה (1/3)', balance: mAmt, currentRate: mRate + '%', newRate: mRate + '%', years: '25 שנ\'', pmt: Math.round(pmt(parseFloat(mRate)/100/12, 300, mAmt)) }
-        ];
-      }
-
-      tracks.forEach(t => {
-        const tr = document.createElement('tr');
-        tr.className = 'hover:bg-slate-50/50 dark:hover:bg-slate-800/50 transition-colors';
-        tr.innerHTML = `
-          <td class="py-2.5 font-sans font-bold text-slate-800 dark:text-slate-200">${t.name}</td>
-          <td class="py-2.5">${t.balance.toLocaleString()} ₪</td>
-          <td class="py-2.5">${t.currentRate}</td>
-          <td class="py-2.5 text-emerald-600 dark:text-emerald-400 font-bold">${t.newRate}</td>
-          <td class="py-2.5">${t.years}</td>
-          <td class="py-2.5 font-bold">${typeof t.pmt === 'number' ? t.pmt.toLocaleString() + ' ₪' : t.pmt}</td>
-        `;
-        tbody.appendChild(tr);
-      });
-    }
-
-    // SLIDER SIMULATOR (ACCURATE SPITZER)
-    function updateSliderSim() {
-      saveUserState();
-      const extra = parseInt(document.getElementById('extraPaymentSlider').value) || 0;
-      document.getElementById('sliderValDisplay').innerText = extra.toLocaleString();
 
       if (currentUserPhone === MASTER_ADMIN) {
         // Real-time bank status: today's payment is 4,240.72. On 15/12, Part 19 rate drops from 4.98% to 4.22%, dropping payment automatically by 204 NIS to 4,037 NIS.
@@ -781,7 +667,6 @@
       document.getElementById('simTotalCost').innerText = newTotal.toLocaleString() + ' ₪';
       document.getElementById('simNewMonthlyPmt').innerText = 'החזר חודשי חדש: ' + newMonthly.toLocaleString() + ' ₪';
     }
-
     function compareBanks() {
       const primeA = parseFloat(document.getElementById('bankAPrime').value) || 5.85;
       const marginA = parseFloat(document.getElementById('bankAMargin').value) || 0.85;
