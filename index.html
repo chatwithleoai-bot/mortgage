@@ -191,7 +191,7 @@
               <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-0.5">סך כל ההלוואה (יתרת החוב לבנק)</label>
               <span class="block text-[11px] text-slate-400 mb-1">כמה כסף נשאר לכם להחזיר בסך הכל על קרן הדירה</span>
               <div class="relative">
-                <input type="number" id="loanAmountInput" value="600000" step="5000" oninput="calculateAll()" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+                <input type="number" id="loanAmountInput" value="715000" step="5000" oninput="calculateAll()" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono text-sm focus:ring-2 focus:ring-blue-500 outline-none">
                 <span class="absolute left-3 top-2.5 text-xs text-slate-400 font-bold">₪</span>
               </div>
             </div>
@@ -599,7 +599,7 @@
 
     function switchMode(mode) {
       currentMode = mode;
-      document.getElementById('modeZurielBtn').className = mode === 'zuriel' ? 'px-3 py-1.5 rounded-xl text-xs font-bold transition-all bg-blue-600 text-white shadow-sm' : 'px-3 py-1.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all';
+      document.getElementById('modeZurielBtn').className = false ? 'px-3 py-1.5 rounded-xl text-xs font-bold transition-all bg-blue-600 text-white shadow-sm' : 'px-3 py-1.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all';
       document.getElementById('modeGeneralBtn').className = mode === 'general' ? 'px-3 py-1.5 rounded-xl text-xs font-bold transition-all bg-blue-600 text-white shadow-sm' : 'px-3 py-1.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all';
       calculateAll();
     }
@@ -612,7 +612,7 @@
 
     function calculateAll() {
       saveUserState();
-      const loan = parseFloat(document.getElementById('loanAmountInput').value) || 600000;
+      const loan = parseFloat(document.getElementById('loanAmountInput').value) || 715000;
       const propVal = parseFloat(document.getElementById('propValueInput').value) || 1500000;
 
       const ltv = ((loan / propVal) * 100).toFixed(1);
@@ -623,24 +623,29 @@
       compareBanks();
     }
 
-    
     function renderTracks() {
       const tbody = document.getElementById('tracksTableBody');
       tbody.innerHTML = '';
-      const loan = parseFloat(document.getElementById('loanAmountInput').value) || 600000;
 
-      // CLEAN STANDARD 1/3 SPLIT COMPUTED DYNAMICALLY FOR EVERY USER
       const pAmt = Math.round(loan * 0.33);
       const kAmt = Math.round(loan * 0.33);
       const mAmt = loan - pAmt - kAmt;
-      const primeRate = Math.max(0, marketRates.prime - 0.65).toFixed(2);
-      const malatzRate = (marketRates.bond2 + 0.85).toFixed(2);
+      const pRate = Math.max(0, marketRates.prime - 0.65).toFixed(2);
+      const mRate = (marketRates.bond2 + 0.85).toFixed(2);
 
-      const tracks = [
-        { name: 'פריים לא צמוד (1/3)', balance: pAmt, currentRate: primeRate + '%', newRate: primeRate + '%', years: '25 שנ\'', pmt: Math.round(pmt((parseFloat(primeRate))/100/12, 300, pAmt)) },
+      let tracks = [
+        { name: 'פריים לא צמוד (1/3)', balance: pAmt, currentRate: pRate + '%', newRate: pRate + '%', years: '25 שנ\'', pmt: Math.round(pmt(parseFloat(pRate)/100/12, 300, pAmt)) },
         { name: 'קל"צ - קבוע לא צמוד (1/3)', balance: kAmt, currentRate: '4.95%', newRate: '4.95%', years: '20 שנ\'', pmt: Math.round(pmt(0.0495/12, 240, kAmt)) },
-        { name: 'מל"צ - משתנה לא צמודה (1/3)', balance: mAmt, currentRate: malatzRate + '%', newRate: malatzRate + '%', years: '25 שנ\'', pmt: Math.round(pmt((parseFloat(malatzRate))/100/12, 300, mAmt)) }
+        { name: 'מל"צ - משתנה לא צמודה (1/3)', balance: mAmt, currentRate: mRate + '%', newRate: mRate + '%', years: '25 שנ\'', pmt: Math.round(pmt(parseFloat(mRate)/100/12, 300, mAmt)) }
       ];
+      if (false) {
+        const loan = parseFloat(document.getElementById('loanAmountInput').value) || 715000;
+        tracks = [
+          { name: 'פריים לא צמוד (1/3)', balance: Math.round(loan * 0.33), currentRate: '5.50%', newRate: '5.50%', years: '25 שנ\'', pmt: Math.round(pmt(0.055/12, 300, loan*0.33)) },
+          { name: 'קל"צ - קבוע לא צמוד (1/3)', balance: Math.round(loan * 0.33), currentRate: '4.95%', newRate: '4.95%', years: '20 שנ\'', pmt: Math.round(pmt(0.0495/12, 240, loan*0.33)) },
+          { name: 'מל"צ - משתנה כל 5 (1/3)', balance: Math.round(loan * 0.34), currentRate: '4.22%', newRate: '4.22%', years: '25 שנ\'', pmt: Math.round(pmt(0.0422/12, 300, loan*0.34)) }
+        ];
+      }
 
       tracks.forEach(t => {
         const tr = document.createElement('tr');
@@ -651,12 +656,11 @@
           <td class="py-2.5">${t.currentRate}</td>
           <td class="py-2.5 text-emerald-600 dark:text-emerald-400 font-bold">${t.newRate}</td>
           <td class="py-2.5">${t.years}</td>
-          <td class="py-2.5 font-bold">${t.pmt.toLocaleString()} ₪</td>
+          <td class="py-2.5 font-bold">${t.pmt > 0 ? t.pmt.toLocaleString() + ' ₪' : 'מענק'}</td>
         `;
         tbody.appendChild(tr);
       });
     }
-
 
     // SLIDER SIMULATOR (ACCURATE SPITZER)
     function updateSliderSim() {
@@ -666,7 +670,7 @@
 
       const baseMonthly = 4200;
       const newMonthly = baseMonthly + extra;
-      const loan = parseFloat(document.getElementById('loanAmountInput').value) || 600000;
+      const loan = parseFloat(document.getElementById('loanAmountInput').value) || 715000;
       const baseTotal = 1100000;
 
       let months = 288;
@@ -699,8 +703,8 @@
       const rateA = (primeA * 0.4 + (marketRates.bond2 + marginA) * 0.6) / 100;
       const rateB = (primeB * 0.4 + (marketRates.bond2 + marginB) * 0.6) / 100;
 
-      const totalA = Math.round(pmt(rateA / 12, 288, 600000) * 288 - 600000);
-      const totalB = Math.round(pmt(rateB / 12, 288, 600000) * 288 - 600000);
+      const totalA = Math.round(pmt(rateA / 12, 288, 715000) * 288 - 715000);
+      const totalB = Math.round(pmt(rateB / 12, 288, 715000) * 288 - 715000);
 
       document.getElementById('bankATotal').innerText = totalA.toLocaleString() + ' ₪';
       document.getElementById('bankBTotal').innerText = totalB.toLocaleString() + ' ₪';
