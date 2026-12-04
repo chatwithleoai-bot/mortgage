@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SmartMortgage PRO | ××¢×¨××ª ×××¤××××××¦×××ª ××©×× ×ª×××ª ××××</title>
+  <title>SmartMortgage PRO | מערכת אופטימיזציית משכנתאות חכמה</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -47,17 +47,17 @@
           <h1 class="text-lg font-bold leading-tight flex items-center gap-2">
             SmartMortgage <span class="text-xs px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300 font-medium">PRO</span>
           </h1>
-          <p class="text-xs text-slate-500 dark:text-slate-400">×××¤××××××¦×× ×¤×× × ×¡××ª ××©×¤××¦×¨ ××× ×××× ×××ª</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400">אופטימיזציה פיננסית ושפיצר חכם בזמן אמת</p>
         </div>
       </div>
 
       <div class="flex items-center gap-2">
-        <button onclick="toggleTheme()" class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" title="××××£ ××¦× ×ª×¦×××">
-          ð
+        <button onclick="toggleTheme()" class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" title="החלף מצב תצוגה">
+          🌓
         </button>
         <div id="authStatusBadge" class="hidden items-center gap-2"></div>
         <button onclick="handleLogout()" id="logoutBtn" class="hidden text-xs text-rose-500 hover:text-rose-600 font-semibold px-2 py-1">
-          ××ª× ×ª×§
+          התנתק
         </button>
       </div>
     </div>
@@ -69,19 +69,19 @@
     <!-- 1. LOGIN & PAYWALL SCREEN -->
     <div id="authScreen" class="max-w-md mx-auto my-12 bg-white dark:bg-slate-900 rounded-3xl p-6 md:p-8 shadow-2xl border border-slate-200 dark:border-slate-800 text-center space-y-6">
       <div class="w-16 h-16 mx-auto rounded-2xl bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 flex items-center justify-center text-3xl font-black">
-        ð
+        🔐
       </div>
       <div>
-        <h2 class="text-2xl font-bold">×× ××¡× ×××¢×¨××ª ×××©×× ×ª×××ª</h2>
-        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">××× ××ª ××¡×¤×¨ ××××¤×× ×× ××× ××§×××ª ×××©×</p>
+        <h2 class="text-2xl font-bold">כניסה למערכת המשכנתאות</h2>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">הזן את מספר הטלפון הנייד לקבלת גישה</p>
       </div>
 
       <div class="space-y-3">
-        <label class="block text-right text-xs font-semibold text-slate-600 dark:text-slate-300">××¡×¤×¨ ×××¤×× × ×××</label>
+        <label class="block text-right text-xs font-semibold text-slate-600 dark:text-slate-300">מספר טלפון נייד</label>
         <input type="tel" id="loginPhoneInput" placeholder="0501234567" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-center font-mono text-lg tracking-wider focus:ring-2 focus:ring-blue-500 outline-none">
         
         <button onclick="loginWithPhone()" id="loginBtn" class="w-full py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl shadow-lg shadow-blue-600/20 transition-all flex items-center justify-center gap-2">
-          <span>×× ××¡× ×××¢×¨××ª â</span>
+          <span>כניסה למערכת ←</span>
         </button>
       </div>
 
@@ -90,32 +90,32 @@
       <div id="paywallBox" class="hidden text-right border-t border-slate-100 dark:border-slate-800 pt-5 space-y-4">
         <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60">
           <h3 class="font-bold text-amber-800 dark:text-amber-300 flex items-center gap-1.5 text-sm">
-            <span>â ï¸</span> ××¡×¤×¨ ××××¤×× ×××ª×× ××××©××¨ ×ª×©×××
+            <span>⚠️</span> מספר הטלפון ממתין לאישור תשלום
           </h3>
           <p class="text-xs text-amber-700 dark:text-amber-400 mt-1 leading-relaxed">
-            ××××©× ×××¢×¨××ª ×¤×ª××× ××¨×××©× ×× ××. ××¦×¢ ××¢××¨× ××××¨× ×××¤×××§×¦×××ª Bit ××§×× ×××©××¨ ×× ××¡× ××× ××××××!
+            הגישה למערכת פתוחה לרוכשי מנוי. בצע העברה מהירה באפליקציית Bit וקבל אישור כניסה מלא ומיידי!
           </p>
         </div>
 
         <div class="p-4 rounded-2xl bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-slate-800 dark:to-blue-950/40 border border-blue-200 dark:border-blue-800 space-y-3 text-center">
-          <span class="text-xs text-slate-600 dark:text-slate-300 font-semibold block">××¢××¨× ××××¨× ×××¤×××§×¦×××ª Bit ×××¡×¤×¨:</span>
+          <span class="text-xs text-slate-600 dark:text-slate-300 font-semibold block">העברה מהירה באפליקציית Bit למספר:</span>
           <div class="text-2xl font-black font-mono tracking-wider text-blue-600 dark:text-blue-400">053-9514613</div>
-          <span class="text-xs text-slate-500 dark:text-slate-400 block">(×¦××¨××× ×¦×××§)</span>
+          <span class="text-xs text-slate-500 dark:text-slate-400 block">(צוריאל צדוק)</span>
 
           <!-- QUICK BIT BUTTON -->
           <div class="pt-2 flex flex-col gap-2">
             <button onclick="openBitApp()" class="w-full py-3 bg-[#002d72] hover:bg-[#001f52] text-white font-bold rounded-xl shadow-md flex items-center justify-center gap-2 transition-all">
-              <span class="text-lg">ð</span> ×¤×ª× ××ª ××¤×××§×¦×××ª Bit ×××¢××¨×
+              <span class="text-lg">💙</span> פתח את אפליקציית Bit להעברה
             </button>
             <button onclick="copyBitNumber()" id="copyNumBtn" class="w-full py-2 bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-300 font-medium text-xs rounded-xl border border-slate-200 dark:border-slate-600 hover:bg-slate-50 transition-all flex items-center justify-center gap-1.5">
-              <span>ð</span> ××¢×ª×§ ××¡×¤×¨ ×××¤×× ×××××§× ×-Bit
+              <span>📋</span> העתק מספר טלפון להדבקה ב-Bit
             </button>
           </div>
-          <div class="mt-2 text-[10px] text-slate-400 font-mono">×××× ×××©××¨ ××: <strong id="displayDevId" class="text-blue-500"></strong></div>
+          <div class="mt-2 text-[10px] text-slate-400 font-mono">מזהה מכשיר זה: <strong id="displayDevId" class="text-blue-500"></strong></div>
         </div>
 
         <button onclick="sendWhatsAppApprovalRequest()" class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl flex items-center justify-center gap-2 shadow-md shadow-emerald-600/20 transition-all">
-          <span>ð¬</span> ×©×××ª× ×-Bit - ××©×¨ ×××ª× ××××××¡××¤
+          <span>💬</span> שלחתי ב-Bit - אשר אותי בוואטסאפ
         </button>
       </div>
 
@@ -128,14 +128,14 @@
       <div id="adminPanelBanner" class="hidden glass p-4 rounded-2xl border border-indigo-200 dark:border-indigo-900 bg-indigo-50/50 dark:bg-indigo-950/30 flex flex-wrap items-center justify-between gap-3 no-print">
         <div class="flex items-center gap-2">
           <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold">SUPER ADMIN</span>
-          <span class="text-sm font-medium text-indigo-900 dark:text-indigo-200">×©××× ×¦××¨×××! ××ª× ×××××¨ ××× ×× ×¢×. ××××©× ×©×× ×¤×ª××× ×ª××× ××× ×¢×××ª.</span>
+          <span class="text-sm font-medium text-indigo-900 dark:text-indigo-200">שלום צוריאל! אתה מחובר כמנהל על. הגישה שלך פתוחה תמיד ללא עלות.</span>
         </div>
         <div class="flex items-center gap-2">
           <button onclick="openAdminModal()" class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-lg shadow-sm">
-            ð¥ × ×××× ×× ×××× ××××©×¨××
+            👥 ניהול מנויים מאושרים
           </button>
           <button onclick="openRatesModal()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold rounded-lg shadow-sm">
-            ð ×¢×××× ×¨×××××ª ××¢××× ×× (Ella)
+            📈 עדכון ריביות ועוגנים (Ella)
           </button>
         </div>
       </div>
@@ -144,25 +144,25 @@
       <div class="flex items-center justify-between overflow-x-auto py-2.5 px-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs gap-4 shadow-sm font-mono">
         <div class="flex items-center gap-1.5 text-slate-500 shrink-0 font-sans">
           <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span class="font-bold text-slate-700 dark:text-slate-300">× ×ª×× × ×©××§ ××¢×××× ×× ××××× (12/2026):</span>
+          <span class="font-bold text-slate-700 dark:text-slate-300">נתוני שוק מעודכנים להיום (12/2026):</span>
         </div>
         <div class="flex items-center gap-6 shrink-0">
-          <div>×¤×¨×××: <strong id="tickerPrime" class="text-blue-600 dark:text-blue-400">6.00%</strong></div>
-          <div>×¢××× ××"× ×©× ×ª×××: <strong id="tickerBond2" class="text-blue-600 dark:text-blue-400">3.37%</strong></div>
-          <div>×¢××× ××"× 5 ×©× ': <strong id="tickerBond5" class="text-blue-600 dark:text-blue-400">3.85%</strong></div>
-          <div>×ª××××ª ××× ×¤××¦××: <strong id="tickerInflation" class="text-blue-600 dark:text-blue-400">2.50%</strong></div>
+          <div>פריים: <strong id="tickerPrime" class="text-blue-600 dark:text-blue-400">6.00%</strong></div>
+          <div>עוגן אג"ח שנתיים: <strong id="tickerBond2" class="text-blue-600 dark:text-blue-400">3.37%</strong></div>
+          <div>עוגן אג"ח 5 שנ': <strong id="tickerBond5" class="text-blue-600 dark:text-blue-400">3.85%</strong></div>
+          <div>תחזית אינפלציה: <strong id="tickerInflation" class="text-blue-600 dark:text-blue-400">2.50%</strong></div>
         </div>
       </div>
 
       <!-- MODE TOGGLE -->
       <div class="flex items-center justify-between bg-white dark:bg-slate-900 p-2 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm no-print">
-        <span class="text-xs font-bold text-slate-600 dark:text-slate-400 pr-2">××¦× ×××©××:</span>
+        <span class="text-xs font-bold text-slate-600 dark:text-slate-400 pr-2">מצב חישוב:</span>
         <div class="flex gap-2">
           <button onclick="switchMode('zuriel')" id="modeZurielBtn" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all bg-blue-600 text-white shadow-sm">
-            ð¡ ×××©×× ×ª× ×©× ×©×× (×× ×§ ×')
+            🏡 המשכנתא של שלי (בנק א')
           </button>
           <button onclick="switchMode('general')" id="modeGeneralBtn" class="px-3 py-1.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
-            ð ×¡×××××××¨ ××©×× ×ª× ×××××ª / ×××××¨
+            🌐 סימולטור משכנתא כללית / מחזור
           </button>
         </div>
       </div>
@@ -173,46 +173,46 @@
         <!-- COL 1: PARAMETERS -->
         <div class="glass p-5 rounded-3xl border border-slate-200 dark:border-slate-800 space-y-4 shadow-sm print-card">
           <h2 class="text-base font-bold flex items-center gap-2">
-            <span>ð</span> ×¤×¨×× ××××××× ××××××¨
+            <span>📋</span> פרטי ההלוואה וההחזר
           </h2>
 
           <div class="space-y-3">
             
             <div>
-              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-0.5">×©××× ×× ××¡ (×¢×¨× ××××¨× ××©××§)</label>
-              <span class="block text-[11px] text-slate-400 mb-1">××× ××××¨× ×©××× ×××× ××¤× ×©××××ª ×× ×××× ×¨×××©×</span>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-0.5">שווי הנכס (ערך הדירה בשוק)</label>
+              <span class="block text-[11px] text-slate-400 mb-1">כמה הדירה שווה היום לפי שמאות או חוזה רכישה</span>
               <div class="relative">
                 <input type="number" id="propValueInput" value="1500000" step="50000" oninput="calculateAll()" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono text-sm focus:ring-2 focus:ring-blue-500 outline-none">
-                <span class="absolute left-3 top-2.5 text-xs text-slate-400 font-bold">âª</span>
+                <span class="absolute left-3 top-2.5 text-xs text-slate-400 font-bold">₪</span>
               </div>
             </div>
 
             <div>
-              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-0.5">×¡× ×× ××××××× (××ª×¨×ª ×××× ××× ×§)</label>
-              <span class="block text-[11px] text-slate-400 mb-1">××× ××¡×£ × ×©××¨ ××× ××××××¨ ××¡× ××× ×¢× ×§×¨× ××××¨×</span>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-0.5">סך כל ההלוואה (יתרת החוב לבנק)</label>
+              <span class="block text-[11px] text-slate-400 mb-1">כמה כסף נשאר לכם להחזיר בסך הכל על קרן הדירה</span>
               <div class="relative">
                 <input type="number" id="loanAmountInput" value="715000" step="5000" oninput="calculateAll()" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono text-sm focus:ring-2 focus:ring-blue-500 outline-none">
-                <span class="absolute left-3 top-2.5 text-xs text-slate-400 font-bold">âª</span>
+                <span class="absolute left-3 top-2.5 text-xs text-slate-400 font-bold">₪</span>
               </div>
             </div>
 
             <div>
-              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-0.5">××××¨ ××××©× (××× ×××¨× ×××× ×§ ×××××©)</label>
-              <span class="block text-[11px] text-slate-400 mb-1">××¡××× ×©×××¨× ××× ×××©××× ××× ×§ ××××¨××ª ×§××¢ ××× ××××©</span>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-0.5">החזר חודשי (כמה יורד מהבנק בחודש)</label>
+              <span class="block text-[11px] text-slate-400 mb-1">הסכום שיורד לכם מחשבון הבנק בהוראת קבע בכל חודש</span>
               <div class="relative">
                 <input type="number" id="targetPmtInput" value="4200" step="50" oninput="calculateAll()" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono text-sm focus:ring-2 focus:ring-blue-500 outline-none">
-                <span class="absolute left-3 top-2.5 text-xs text-slate-400 font-bold">âª</span>
+                <span class="absolute left-3 top-2.5 text-xs text-slate-400 font-bold">₪</span>
               </div>
             </div>
 
 
             <div class="pt-2 flex items-center justify-between text-xs">
-              <span class="text-slate-500">×××× ××××× (LTV):</span>
+              <span class="text-slate-500">אחוז מימון (LTV):</span>
               <span id="ltvBadge" class="px-2.5 py-0.5 rounded-full font-bold font-mono bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">47.7%</span>
             </div>
             <div class="flex items-center justify-between text-xs">
-              <span class="text-slate-500">×ª×× ×ª ×©×× ×× ×§×¨×××:</span>
-              <span class="font-bold text-emerald-600 dark:text-emerald-400 font-mono">15/12/2026 (×¢×× ×©×××¢×××!)</span>
+              <span class="text-slate-500">תחנת שינוי קרובה:</span>
+              <span class="font-bold text-emerald-600 dark:text-emerald-400 font-mono">15/12/2026 (עוד שבועיים!)</span>
             </div>
           </div>
         </div>
@@ -221,10 +221,10 @@
         <div class="lg:col-span-2 glass p-5 rounded-3xl border border-slate-200 dark:border-slate-800 space-y-4 shadow-sm print-card">
           <div class="flex items-center justify-between">
             <h2 class="text-base font-bold flex items-center gap-2">
-              <span>ð</span> ×¤××¨×× ×××¡××××× ××××××§ ××ª××§ ×××©×× ×ª×
+              <span>📊</span> פירוט המסלולים המדויק בתיק המשכנתא
             </h2>
             <button onclick="window.print()" class="text-xs px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium flex items-center gap-1.5 transition-colors no-print">
-              <span>ð¨ï¸</span> ×××¤×¡ ××× ×¨×©××
+              <span>🖨️</span> הדפס דוח רשמי
             </button>
           </div>
 
@@ -233,12 +233,12 @@
               
               <thead>
                 <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500 text-[11px]">
-                  <th class="pb-2 font-semibold">×©× ×××¡×××</th>
-                  <th class="pb-2 font-semibold">××ª×¨×ª ××× (×§×¨×)</th>
-                  <th class="pb-2 font-semibold">×¨××××ª × ×××××ª</th>
-                  <th class="pb-2 font-semibold">×¨××××ª ×-15/12</th>
-                  <th class="pb-2 font-semibold">××× ××¡××× (×©× ××)</th>
-                  <th class="pb-2 font-semibold">×××¨× ×××××© (××××¨)</th>
+                  <th class="pb-2 font-semibold">שם המסלול</th>
+                  <th class="pb-2 font-semibold">יתרת חוב (קרן)</th>
+                  <th class="pb-2 font-semibold">ריבית נוכחית</th>
+                  <th class="pb-2 font-semibold">ריבית מ-15/12</th>
+                  <th class="pb-2 font-semibold">זמן לסיום (שנים)</th>
+                  <th class="pb-2 font-semibold">יורד בחודש (החזר)</th>
                 </tr>
               </thead>
 
@@ -258,12 +258,12 @@
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 class="text-lg font-bold flex items-center gap-2">
-              <span>ð</span> ×¡×××××××¨ ×©×¤××¦×¨ ××: ××× ×ª×¨×××× ×× ×ª××¡××£ ×××××¨ ×××××©×?
+              <span>🚀</span> סימולטור שפיצר חי: כמה תרוויח אם תוסיף להחזר החודשי?
             </h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400">××× ××ª ××¡×××××¨ ××¨×× ×××©×× ×××××§ ×©× ×§××¦××¨ ××©× ×× ×××××¡××× ××¨×××××ª ×¢× ×ª××§ ××××××× ×©×××</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">הזז את הסליידר וראה חישוב מדויק של קיצור השנים והחיסכון בריביות על תיק ההלוואה שלכם</p>
           </div>
           <div class="px-3.5 py-1.5 rounded-xl bg-blue-600 text-white font-mono font-bold text-sm shadow-md">
-            ×ª××¡×¤×ª ×ª×©×××: +<span id="sliderValDisplay">0</span> âª / ××××©
+            תוספת תשלום: +<span id="sliderValDisplay">0</span> ₪ / חודש
           </div>
         </div>
 
@@ -271,32 +271,32 @@
         <div class="space-y-2">
           <input type="range" id="extraPaymentSlider" min="0" max="4000" step="100" value="0" oninput="updateSliderSim()" class="w-full h-3 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer">
           <div class="flex justify-between text-[11px] text-slate-400 font-mono">
-            <span>0 âª (××¡××¡)</span>
-            <span>+1,000 âª</span>
-            <span>+2,000 âª</span>
-            <span>+3,000 âª</span>
-            <span>+4,000 âª</span>
+            <span>0 ₪ (בסיס)</span>
+            <span>+1,000 ₪</span>
+            <span>+2,000 ₪</span>
+            <span>+3,000 ₪</span>
+            <span>+4,000 ₪</span>
           </div>
         </div>
 
         <!-- METRICS TILES -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
           <div class="p-4 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm">
-            <span class="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-0.5">×©× ×× ×©× ×××§××ª ××××©×× ×ª×</span><span class="text-[10px] text-slate-400 block mb-1">××× ×©××× ×§ ×××¨ ×× ×××× ×××××ª ×¢××× ×ª×©×××××</span>
-            <div id="simYearsCut" class="text-3xl font-black font-mono text-blue-600 dark:text-blue-400">0 ×©× ××</div>
-            <span id="simNewDuration" class="text-[11px] text-slate-400 mt-1 block">×ª×§××¤× × ××ª×¨×ª: 24 ×©× ××</span>
+            <span class="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-0.5">שנים שנמחקות מהמשכנתא</span><span class="text-[10px] text-slate-400 block mb-1">זמן שהבנק כבר לא יוכל לגבות עליו תשלומים</span>
+            <div id="simYearsCut" class="text-3xl font-black font-mono text-blue-600 dark:text-blue-400">0 שנים</div>
+            <span id="simNewDuration" class="text-[11px] text-slate-400 mt-1 block">תקופה נותרת: 24 שנים</span>
           </div>
 
           <div class="p-4 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm">
-            <span class="text-xs font-bold text-emerald-700 dark:text-emerald-300 block mb-0.5">×××¡××× × ×§× ××¨××××ª ××× ×§ ××××××</span><span class="text-[10px] text-slate-400 block mb-1">××¡×£ ××××ª× ×©× ×©××¨ ××¦××× ××××¡ ×××§×× ×××××¨×§ ××× ×§</span>
-            <div id="simMoneySaved" class="text-3xl font-black font-mono text-emerald-600 dark:text-emerald-400">0 âª</div>
-            <span class="text-[11px] text-slate-400 mt-1 block">××¡×£ ×©× ×©××¨ ××¦××× ××××¡!</span>
+            <span class="text-xs font-bold text-emerald-700 dark:text-emerald-300 block mb-0.5">חיסכון נקי בריבית לבנק במזומן</span><span class="text-[10px] text-slate-400 block mb-1">כסף אמיתי שנשאר אצלכם בכיס במקום להיזרק לבנק</span>
+            <div id="simMoneySaved" class="text-3xl font-black font-mono text-emerald-600 dark:text-emerald-400">0 ₪</div>
+            <span class="text-[11px] text-slate-400 mt-1 block">כסף שנשאר אצלכם בכיס!</span>
           </div>
 
           <div class="p-4 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm">
-            <span class="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-0.5">×¡× ×× ××ª×©××× ××××× ××× ×§</span><span class="text-[10px] text-slate-400 block mb-1">××××¨ ××§×¨× ×××§××¨××ª ××¢×× ×× ××¨×××××ª ×©××©××××</span>
-            <div id="simTotalCost" class="text-3xl font-black font-mono text-slate-800 dark:text-slate-200">1,100,000 âª</div>
-            <span id="simNewMonthlyPmt" class="text-[11px] text-slate-400 mt-1 block">××××¨ ××××©× ×××©: 4,200 âª</span>
+            <span class="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-0.5">סך כל התשלום הכולל לבנק</span><span class="text-[10px] text-slate-400 block mb-1">מחיר הקרן המקורית ועוד כל הריביות שישולמו</span>
+            <div id="simTotalCost" class="text-3xl font-black font-mono text-slate-800 dark:text-slate-200">1,200,000 ₪</div>
+            <span id="simNewMonthlyPmt" class="text-[11px] text-slate-400 mt-1 block">החזר חודשי חדש: 4,168 ₪</span>
           </div>
         </div>
       </div>
@@ -304,41 +304,41 @@
       <!-- BANK COMPARISON -->
       <div class="glass p-5 rounded-3xl border border-slate-200 dark:border-slate-800 space-y-4 shadow-sm print-card">
         <h3 class="text-base font-bold flex items-center gap-2">
-          <span>âï¸</span> ××× ××©××××ª ××¦×¢××ª ××××¨ (×× ×§ ×' ××× ×× ×§ ×')
+          <span>⚔️</span> כלי השוואת הצעות מחיר (בנק א' מול בנק ב')
         </h3>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 space-y-3">
-            <h4 class="font-bold text-sm text-blue-600 dark:text-blue-400">××¦×¢× ××× ×§ ×' (×× ×§ × ××××)</h4>
+            <h4 class="font-bold text-sm text-blue-600 dark:text-blue-400">הצעה מבנק א' (בנק נוכחי)</h4>
             <div class="grid grid-cols-2 gap-2 text-xs">
               <div>
-                <label class="block text-slate-500 mb-1">×¨××××ª ×¤×¨×××</label>
+                <label class="block text-slate-500 mb-1">ריבית פריים</label>
                 <input type="number" id="bankAPrime" value="5.85" step="0.05" oninput="compareBanks()" class="w-full p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono">
               </div>
               <div>
-                <label class="block text-slate-500 mb-1">××¨××× ××©×ª× ×</label>
+                <label class="block text-slate-500 mb-1">מרווח משתנה</label>
                 <input type="number" id="bankAMargin" value="0.85" step="0.05" oninput="compareBanks()" class="w-full p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono">
               </div>
             </div>
-            <div class="text-xs font-semibold pt-1">×¡× ×¨××××ª ××©××¢×¨×ª: <span id="bankATotal" class="font-mono text-slate-800 dark:text-slate-200">362,000 âª</span></div>
+            <div class="text-xs font-semibold pt-1">סך ריבית משוערת: <span id="bankATotal" class="font-mono text-slate-800 dark:text-slate-200">362,000 ₪</span></div>
           </div>
 
           <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 space-y-3">
-            <h4 class="font-bold text-sm text-indigo-600 dark:text-indigo-400">××¦×¢× ××ª××¨× (××××¨ ××©× ×××ª×)</h4>
+            <h4 class="font-bold text-sm text-indigo-600 dark:text-indigo-400">הצעה מתחרה (לאחר משא ומתן)</h4>
             <div class="grid grid-cols-2 gap-2 text-xs">
               <div>
-                <label class="block text-slate-500 mb-1">×¨××××ª ×¤×¨×××</label>
+                <label class="block text-slate-500 mb-1">ריבית פריים</label>
                 <input type="number" id="bankBPrime" value="5.50" step="0.05" oninput="compareBanks()" class="w-full p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono">
               </div>
               <div>
-                <label class="block text-slate-500 mb-1">××¨××× ××©×ª× × ××¢×</label>
+                <label class="block text-slate-500 mb-1">מרווח משתנה יעד</label>
                 <input type="number" id="bankBMargin" value="0.55" step="0.05" oninput="compareBanks()" class="w-full p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono">
               </div>
             </div>
-            <div class="text-xs font-semibold pt-1">×¡× ×¨××××ª ××©××¢×¨×ª: <span id="bankBTotal" class="font-mono text-slate-800 dark:text-slate-200">314,000 âª</span></div>
+            <div class="text-xs font-semibold pt-1">סך ריבית משוערת: <span id="bankBTotal" class="font-mono text-slate-800 dark:text-slate-200">314,000 ₪</span></div>
           </div>
         </div>
         <div id="bankCompResult" class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-xs font-bold text-emerald-800 dark:text-emerald-300 text-center">
-          ×××¨××ª ×××¨××× ×-0.55% ×××¡××ª ×-48,000 âª × ××! ×× ××£ ××¦××× ××©××× ×¢× ×× ×§ ×'.
+          הורדת המרווח ל-0.55% חוסכת כ-48,000 ₪ נטו! מנוף מצוין לשיחה עם בנק א'.
         </div>
       </div>
 
@@ -349,15 +349,15 @@
       <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 max-w-lg w-full space-y-4 border border-slate-200 dark:border-slate-800 shadow-2xl">
         <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
           <h3 class="font-bold text-base flex items-center gap-2">
-            <span>ð¥</span> × ×××× ×× ×××× ××××©×¨×× (Admin)
+            <span>👥</span> ניהול מנויים מאושרים (Admin)
           </h3>
-          <button onclick="closeAdminModal()" class="text-slate-400 hover:text-slate-600 text-lg">â</button>
+          <button onclick="closeAdminModal()" class="text-slate-400 hover:text-slate-600 text-lg">✕</button>
         </div>
 
         <div class="space-y-3">
           <div class="flex gap-2">
             <input type="tel" id="newAdminPhone" placeholder="0501234567" class="flex-1 px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-mono">
-            <button onclick="addApprovedPhone()" class="px-4 py-2 bg-blue-600 text-white rounded-xl text-xs font-bold hover:bg-blue-700">××©×¨ ×× ×× +</button>
+            <button onclick="addApprovedPhone()" class="px-4 py-2 bg-blue-600 text-white rounded-xl text-xs font-bold hover:bg-blue-700">אשר מנוי +</button>
           </div>
           <div class="max-h-60 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800 text-xs" id="usersListContainer"></div>
         </div>
@@ -369,30 +369,30 @@
       <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 max-w-md w-full space-y-4 border border-slate-200 dark:border-slate-800 shadow-2xl">
         <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
           <h3 class="font-bold text-base flex items-center gap-2">
-            <span>ð</span> ×¢×××× ×¨×××××ª ×©××§ (Ella)
+            <span>📈</span> עדכון ריביות שוק (Ella)
           </h3>
-          <button onclick="closeRatesModal()" class="text-slate-400 hover:text-slate-600 text-lg">â</button>
+          <button onclick="closeRatesModal()" class="text-slate-400 hover:text-slate-600 text-lg">✕</button>
         </div>
 
         <div class="space-y-3 text-xs">
           <div>
-            <label class="block text-slate-500 mb-1">×¨××××ª ×¤×¨××× (%)</label>
+            <label class="block text-slate-500 mb-1">ריבית פריים (%)</label>
             <input type="number" id="editPrime" step="0.05" class="w-full p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-mono">
           </div>
           <div>
-            <label class="block text-slate-500 mb-1">×¢××× ××"× ×©× ×ª××× (%)</label>
+            <label class="block text-slate-500 mb-1">עוגן אג"ח שנתיים (%)</label>
             <input type="number" id="editBond2" step="0.05" class="w-full p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-mono">
           </div>
           <div>
-            <label class="block text-slate-500 mb-1">×¢××× ××"× 5 ×©× ×× (%)</label>
+            <label class="block text-slate-500 mb-1">עוגן אג"ח 5 שנים (%)</label>
             <input type="number" id="editBond5" step="0.05" class="w-full p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-mono">
           </div>
           <div>
-            <label class="block text-slate-500 mb-1">×ª××××ª ××× ×¤××¦×× ×©× ×ª××ª (%)</label>
+            <label class="block text-slate-500 mb-1">תחזית אינפלציה שנתית (%)</label>
             <input type="number" id="editInflation" step="0.05" class="w-full p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-mono">
           </div>
           <button onclick="saveRatesFromModal()" class="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-md">
-            ×©×××¨ × ×ª×× ×× ××¢×××× ××
+            שמור נתונים מעודכנים
           </button>
         </div>
       </div>
@@ -403,33 +403,33 @@
       <div class="glass p-6 rounded-3xl border border-slate-200 dark:border-slate-800 space-y-6 shadow-sm print-card">
         <div class="border-b border-slate-100 dark:border-slate-800 pb-3">
           <h3 class="text-lg font-bold flex items-center gap-2 text-blue-600 dark:text-blue-400">
-            <span>ð§ </span> ××××¢ ××× ×©×¤××¦×¨ ××× × ××× ×××¨× ××× ×¢×§××× ××¢×¨××××ª?
+            <span>🧠</span> מדוע לוח שפיצר אינו ליניארי אלא עקומה מעריכית?
           </h3>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">××¡××¨ ××××× ×××ª××× ×¤×©××: ××× ××¡×£ ×§×× ××××§ ×©× ×× ×¨×××ª, ×××× ××ª××¡×¤×ª ×©××× ×××</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">הסבר כלכלי ומתמטי פשוט: איך כסף קטן מוחק שנים רבות, ולמה התוספת שווה הון</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed">
           <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 space-y-2">
             <h4 class="font-bold text-sm text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
-              <span>ð</span> ××× ×-500 âª ××¨××©×× ×× ××××§×× 6.5 ×©× ××?
+              <span>📉</span> למה תוספת של 500 ₪ מקצרת מעל 4 שנים?
             </h4>
             <p class="text-slate-600 dark:text-slate-300">
-              ×××©×× ×ª× ××¨××× ×-25â30 ×©× ×, ××©× ×× ××¨×××§××ª (×©× ×× 20 ×¢× 30) ×××¨××××ª ×××¢× ×× ××¨×§ ×*×¨××××ª ××××¨×* ×©× ××¨×§×ª ××¤×, ××¢×× ××§×¨× ××× ××¢××¨×.
+              במשכנתא ארוכה ל-25–30 שנה, השנים הרחוקות (שנים 20 עד 30) מורכבות כמעט אך ורק מ*ריבית טהורה* שנזרקת לפח, בעוד הקרן בהן זעירה.
             </p>
             <p class="text-slate-600 dark:text-slate-300">
-              ××©××ª× ×××¡××£ ×¡××× ××××©× ×§×× ×××¨ ××××ª×××, ××ª× "××××¨" ××ª ××× × ××× ××§×¨ ×××× ×¨×××§ ×©× ×××©×× ×ª×. ××× ××¡××× ××¨××©×× ××××¦×¨ ×§×¤××¦× ×¢× ×§××ª ×©× ×©× ×× ×©× ×××§××ª ×××ª ×××ª!
+              כשאתה מוסיף סכום חודשי קטן כבר מההתחלה, אתה "גוזר" את הזנב הכי יקר והכי רחוק של המשכנתא. לכן הסכום הראשון מייצר קפיצה ענקית של שנים שנמחקות בבת אחת!
             </p>
           </div>
 
           <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 space-y-2">
             <h4 class="font-bold text-sm text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
-              <span>ð</span> ××× ×ª××¡×¤×ª ×©× 3,000 âª ×× ××§×¦×¨×ª ×¤× 6?
+              <span>🚀</span> למה תוספת של 3,000 ₪ לא מקצרת פי 6?
             </h4>
             <p class="text-slate-600 dark:text-slate-300">
-              ×× ×× ××¤×©×¨ ××§×¦×¨ ××ª××ª ×××¤×¡ ×©× ××! ××× ×©×××©×× ×ª× ××ª×§×¦×¨×ª ×××ª×§×¨××ª ××©× ×× ××¨××©×× ××ª, × ×©××¨×ª ××¢××§×¨ ××§×¨× ×¢×¦×× ×©× ×××××××.
+              כי אי אפשר לקצר מתחת לאפס שנים! ככל שהמשכנתא מתקצרת ומתקרבת לשנים הראשונות, נשארת בעיקר הקרן עצמה של ההלוואה.
             </p>
             <p class="text-slate-600 dark:text-slate-300">
-              ××× ×× ×ª××¡×¤×ª ××¢××¨ ××× ××××§×ª ×¤×××ª ×©× ××, ××× *×××¡××ª ×¡×××× ×¢×ª×§ ×©× ×¨×××××ª ××××××* (×¢× 270,000 âª × ×§××× ××××¡ ×©×××!).
+              לכן כל תוספת מעבר לזה מוחקת פחות שנים, אבל *חוסכת סכומי עתק של ריביות במזומן* (עד 270,000 ₪ נקיים בכיס שלכם!).
             </p>
           </div>
         </div>
@@ -437,23 +437,23 @@
         <!-- DICTIONARY OF TERMS -->
         <div class="grid grid-cols-1 md:grid-cols-4 gap-3 pt-2">
           <div class="p-3 rounded-xl bg-blue-50/50 dark:bg-blue-950/20 border border-blue-100 dark:border-blue-900/40">
-            <div class="font-bold text-xs text-blue-700 dark:text-blue-300 mb-1">×¨××××ª ×¤×¨×××</div>
-            <div class="text-[11px] text-slate-600 dark:text-slate-400">×××××¨×ª ××¨××××ª ×× ×§ ××©×¨×× + 1.5%. ××× ×× ××¦××× ×××× ×××× ×§× ×¡ ×¤××¨×¢×× ×××§×× ××¢×××.</div>
+            <div class="font-bold text-xs text-blue-700 dark:text-blue-300 mb-1">ריבית פריים</div>
+            <div class="text-[11px] text-slate-600 dark:text-slate-400">מוגדרת כריבית בנק ישראל + 1.5%. אין בה הצמדה למדד ואין קנס פירעון מוקדם לעולם.</div>
           </div>
 
           <div class="p-3 rounded-xl bg-indigo-50/50 dark:bg-indigo-950/20 border border-indigo-100 dark:border-indigo-900/40">
-            <div class="font-bold text-xs text-indigo-700 dark:text-indigo-300 mb-1">×¢××× ××"× ×××¨×××</div>
-            <div class="text-[11px] text-slate-600 dark:text-slate-400">××¢××× × ×§××¢ ××ª×©××××ª ××"× ××××× ×, ××××¨××× ××× ×¨××× ××× ×§ ×©× ×¢×× ××× ×ª×§××¤×ª ×××××××.</div>
+            <div class="font-bold text-xs text-indigo-700 dark:text-indigo-300 mb-1">עוגן אג"ח ומרווח</div>
+            <div class="text-[11px] text-slate-600 dark:text-slate-400">העוגן נקבע מתשואות אג"ח המדינה, והמרווח הוא רווח הבנק שנעול לכל תקופת ההלוואה.</div>
           </div>
 
           <div class="p-3 rounded-xl bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-100 dark:border-emerald-900/40">
-            <div class="font-bold text-xs text-emerald-700 dark:text-emerald-300 mb-1">×××××ª ××©×¨× ××©××××</div>
-            <div class="text-[11px] text-slate-600 dark:text-slate-400">×××××× ××¡×××¡××ª ×-2.30%â3.00% ××¤×××¨× ××××××× ××¤× ×××§ ××¢××××ª ××××× ××× ×¤××¨×¢××.</div>
+            <div class="font-bold text-xs text-emerald-700 dark:text-emerald-300 mb-1">זכאות משרד השיכון</div>
+            <div class="text-[11px] text-slate-600 dark:text-slate-400">הלוואה מסובסדת ב-2.30%–3.00% הפטורה לחלוטין לפי חוק מעמלות היוון בכל פירעון.</div>
           </div>
 
           <div class="p-3 rounded-xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-100 dark:border-amber-900/40">
-            <div class="font-bold text-xs text-amber-700 dark:text-amber-300 mb-1">××¦××× ××××</div>
-            <div class="text-[11px] text-slate-600 dark:text-slate-400">××× ×××××¨×× ××¦×¨×× (××××¦×¢ 2.5% ×©× ×ª×). ××××× ××ª ××§×¨× ×× ×××× ×¤××¦×× ×¢×××.</div>
+            <div class="font-bold text-xs text-amber-700 dark:text-amber-300 mb-1">הצמדה למדד</div>
+            <div class="text-[11px] text-slate-600 dark:text-slate-400">מדד המחירים לצרכן (ממוצע 2.5% שנתי). מגדיל את הקרן אם האינפלציה עולה.</div>
           </div>
         </div>
       </div>
@@ -521,7 +521,7 @@
       const input = document.getElementById('loginPhoneInput').value.trim();
       const clean = input.replace(/\D/g, '');
       if (!clean || clean.length < 9) {
-        alert('×× × ××× ××¡×¤×¨ ×××¤×× ×ª×§×× ××¢× 10 ×¡×¤×¨××ª');
+        alert('אנא הזן מספר טלפון תקין בעל 10 ספרות');
         return;
       }
 
@@ -545,10 +545,10 @@
       badge.classList.add('flex');
 
       if (currentUserPhone === MASTER_ADMIN) {
-        badge.innerHTML = '<span class="px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300 font-bold text-xs font-mono">×× ×× ××¢×¨××ª (Super Admin)</span>';
+        badge.innerHTML = '<span class="px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300 font-bold text-xs font-mono">מנהל מערכת (Super Admin)</span>';
         document.getElementById('adminPanelBanner').classList.remove('hidden');
       } else {
-        badge.innerHTML = '<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300 font-medium text-xs font-mono">×× ×× ××××©×¨ â</span>';
+        badge.innerHTML = '<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300 font-medium text-xs font-mono">מנוי מאושר ✓</span>';
       }
 
       calculateAll();
@@ -572,7 +572,7 @@
         window.location.href = 'bit://pay?phone=0539514613';
         setTimeout(() => {
           // Fallback if not installed or desktop
-          alert('×××¡×¤×¨ 0539514613 ×××¢×ª×§ ××××! ×× ××¤×××§×¦×××ª Bit ×× × ×¤×ª×× ××××××××ª, ×¤×ª× ××ª Bit ××××¤×× ×××××§ ××ª ×××¡×¤×¨ ×××¢××¨×.');
+          alert('המספר 0539514613 הועתק ללוח! אם אפליקציית Bit לא נפתחה אוטומטית, פתח את Bit בטלפון והדבק את המספר להעברה.');
         }, 1500);
       }).catch(() => {
         window.location.href = 'bit://';
@@ -582,10 +582,10 @@
     function copyBitNumber() {
       navigator.clipboard.writeText('0539514613').then(() => {
         const btn = document.getElementById('copyNumBtn');
-        btn.innerText = 'â ×××¡×¤×¨ 053-9514613 ×××¢×ª×§ ×××¦×××!';
+        btn.innerText = '✓ המספר 053-9514613 הועתק בהצלחה!';
         btn.className = 'w-full py-2 bg-emerald-50 text-emerald-700 font-bold text-xs rounded-xl border border-emerald-300 transition-all flex items-center justify-center gap-1.5';
         setTimeout(() => {
-          btn.innerHTML = '<span>ð</span> ××¢×ª×§ ××¡×¤×¨ ×××¤×× ×××××§× ×-Bit';
+          btn.innerHTML = '<span>📋</span> העתק מספר טלפון להדבקה ב-Bit';
           btn.className = 'w-full py-2 bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-300 font-medium text-xs rounded-xl border border-slate-200 dark:border-slate-600 hover:bg-slate-50 transition-all flex items-center justify-center gap-1.5';
         }, 3000);
       });
@@ -593,7 +593,7 @@
 
     function sendWhatsAppApprovalRequest() {
       const phone = currentUserPhone || document.getElementById('loginPhoneInput').value.trim();
-      const msg = encodeURIComponent(`××× ×¦××¨×××, ××¢××¨×ª× ×ª×©××× ×-Bit ×¢×××¨ ××¡×¤×¨ ××××¤××: ${phone}. ××©×× ××××©××¨ ×× ××¡× ×××¢×¨××ª SmartMortgage!`);
+      const msg = encodeURIComponent(`היי צוריאל, העברתי תשלום ב-Bit עבור מספר הטלפון: ${phone}. אשמח לאישור כניסה למערכת SmartMortgage!`);
       window.open(`https://wa.me/972539514613?text=${msg}`, '_blank');
     }
 
@@ -634,16 +634,16 @@
       const mRate = (marketRates.bond2 + 0.85).toFixed(2);
 
       let tracks = [
-        { name: '×¤×¨××× ×× ×¦××× (1/3)', balance: pAmt, currentRate: pRate + '%', newRate: pRate + '%', years: '25 ×©× \'', pmt: Math.round(pmt(parseFloat(pRate)/100/12, 300, pAmt)) },
-        { name: '×§×"×¦ - ×§×××¢ ×× ×¦××× (1/3)', balance: kAmt, currentRate: '4.95%', newRate: '4.95%', years: '20 ×©× \'', pmt: Math.round(pmt(0.0495/12, 240, kAmt)) },
-        { name: '××"×¦ - ××©×ª× × ×× ×¦×××× (1/3)', balance: mAmt, currentRate: mRate + '%', newRate: mRate + '%', years: '25 ×©× \'', pmt: Math.round(pmt(parseFloat(mRate)/100/12, 300, mAmt)) }
+        { name: 'פריים לא צמוד (1/3)', balance: pAmt, currentRate: pRate + '%', newRate: pRate + '%', years: '25 שנ\'', pmt: Math.round(pmt(parseFloat(pRate)/100/12, 300, pAmt)) },
+        { name: 'קל"צ - קבוע לא צמוד (1/3)', balance: kAmt, currentRate: '4.95%', newRate: '4.95%', years: '20 שנ\'', pmt: Math.round(pmt(0.0495/12, 240, kAmt)) },
+        { name: 'מל"צ - משתנה לא צמודה (1/3)', balance: mAmt, currentRate: mRate + '%', newRate: mRate + '%', years: '25 שנ\'', pmt: Math.round(pmt(parseFloat(mRate)/100/12, 300, mAmt)) }
       ];
       if (false) {
         const loan = parseFloat(document.getElementById('loanAmountInput').value) || 715000;
         tracks = [
-          { name: '×¤×¨××× ×× ×¦××× (1/3)', balance: Math.round(loan * 0.33), currentRate: '5.50%', newRate: '5.50%', years: '25 ×©× \'', pmt: Math.round(pmt(0.055/12, 300, loan*0.33)) },
-          { name: '×§×"×¦ - ×§×××¢ ×× ×¦××× (1/3)', balance: Math.round(loan * 0.33), currentRate: '4.95%', newRate: '4.95%', years: '20 ×©× \'', pmt: Math.round(pmt(0.0495/12, 240, loan*0.33)) },
-          { name: '××"×¦ - ××©×ª× × ×× 5 (1/3)', balance: Math.round(loan * 0.34), currentRate: '4.22%', newRate: '4.22%', years: '25 ×©× \'', pmt: Math.round(pmt(0.0422/12, 300, loan*0.34)) }
+          { name: 'פריים לא צמוד (1/3)', balance: Math.round(loan * 0.33), currentRate: '5.50%', newRate: '5.50%', years: '25 שנ\'', pmt: Math.round(pmt(0.055/12, 300, loan*0.33)) },
+          { name: 'קל"צ - קבוע לא צמוד (1/3)', balance: Math.round(loan * 0.33), currentRate: '4.95%', newRate: '4.95%', years: '20 שנ\'', pmt: Math.round(pmt(0.0495/12, 240, loan*0.33)) },
+          { name: 'מל"צ - משתנה כל 5 (1/3)', balance: Math.round(loan * 0.34), currentRate: '4.22%', newRate: '4.22%', years: '25 שנ\'', pmt: Math.round(pmt(0.0422/12, 300, loan*0.34)) }
         ];
       }
 
@@ -652,11 +652,11 @@
         tr.className = 'hover:bg-slate-50/50 dark:hover:bg-slate-800/50 transition-colors';
         tr.innerHTML = `
           <td class="py-2.5 font-sans font-bold text-slate-800 dark:text-slate-200">${t.name}</td>
-          <td class="py-2.5">${t.balance.toLocaleString()} âª</td>
+          <td class="py-2.5">${t.balance.toLocaleString()} ₪</td>
           <td class="py-2.5">${t.currentRate}</td>
           <td class="py-2.5 text-emerald-600 dark:text-emerald-400 font-bold">${t.newRate}</td>
           <td class="py-2.5">${t.years}</td>
-          <td class="py-2.5 font-bold">${t.pmt > 0 ? t.pmt.toLocaleString() + ' âª' : '××¢× ×§'}</td>
+          <td class="py-2.5 font-bold">${t.pmt > 0 ? t.pmt.toLocaleString() + ' ₪' : 'מענק'}</td>
         `;
         tbody.appendChild(tr);
       });
@@ -715,11 +715,11 @@
       const totalA = Math.round(pmt(rateA / 12, 288, 715000) * 288 - 715000);
       const totalB = Math.round(pmt(rateB / 12, 288, 715000) * 288 - 715000);
 
-      document.getElementById('bankATotal').innerText = totalA.toLocaleString() + ' âª';
-      document.getElementById('bankBTotal').innerText = totalB.toLocaleString() + ' âª';
+      document.getElementById('bankATotal').innerText = totalA.toLocaleString() + ' ₪';
+      document.getElementById('bankBTotal').innerText = totalB.toLocaleString() + ' ₪';
 
       const diff = Math.abs(totalA - totalB);
-      document.getElementById('bankCompResult').innerText = `×××¨××ª ×××¨××× ×××¨××××ª ×××¡××ª ×-${diff.toLocaleString()} âª × ×× ××¨×××××ª!`;
+      document.getElementById('bankCompResult').innerText = `הורדת המרווח והריבית חוסכת כ-${diff.toLocaleString()} ₪ נטו בריביות!`;
     }
 
     // ADMIN MODAL
@@ -733,7 +733,7 @@
 
     async function renderUsersList() {
       const container = document.getElementById('usersListContainer');
-      container.innerHTML = '×××¢× ×¨×©×××...';
+      container.innerHTML = 'טוען רשימה...';
       const list = await fetchApprovedUsersFromCloud();
       container.innerHTML = '';
       list.forEach(p => {
@@ -741,8 +741,8 @@
         const div = document.createElement('div');
         div.className = 'py-2 flex items-center justify-between font-mono';
         div.innerHTML = `
-          <span>${p} ${isMaster ? '<strong class="text-indigo-600 mr-1">(Super Admin)</strong>' : '<span class="text-emerald-600 mr-1 font-sans font-bold">(××××©×¨)</span>'}</span>
-          ${!isMaster ? '<span class="text-xs text-slate-400">×¤×¢××</span>' : '<span class="text-xs text-slate-400 font-sans">×§×××¢</span>'}
+          <span>${p} ${isMaster ? '<strong class="text-indigo-600 mr-1">(Super Admin)</strong>' : '<span class="text-emerald-600 mr-1 font-sans font-bold">(מאושר)</span>'}</span>
+          ${!isMaster ? '<span class="text-xs text-slate-400">פעיל</span>' : '<span class="text-xs text-slate-400 font-sans">קבוע</span>'}
         `;
         container.appendChild(div);
       });
@@ -752,7 +752,7 @@
       const input = document.getElementById('newAdminPhone');
       const p = input.value.trim().replace(/\D/g, '');
       if (p) {
-        alert('××× ×××©×¨ ××ª ' + p + ' ××¢× × ××××¤× ×§×××¢, ×¤×©×× ××ª×× ×××× ××××××¡××¤: "×ª××©×¨× ××ª ' + p + '" ×××× ×ª×¢××× ××ª ××¡× ×× ×ª×× ×× ××¢× × ××××××ª!');
+        alert('כדי לאשר את ' + p + ' בענן באופן קבוע, פשוט כתוב לאלה בוואטסאפ: "תאשרי את ' + p + '" והיא תעדכן את מסד הנתונים בענן מיידית!');
         input.value = '';
       }
     }
