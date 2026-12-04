@@ -157,15 +157,7 @@
       <!-- MODE TOGGLE -->
       <div class="flex items-center justify-between bg-white dark:bg-slate-900 p-2 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm no-print">
         <span class="text-xs font-bold text-slate-600 dark:text-slate-400 pr-2">מצב חישוב:</span>
-        <div class="flex gap-2">
-          <button onclick="switchMode('zuriel')" id="modeZurielBtn" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all bg-blue-600 text-white shadow-sm">
-            🏡 המשכנתא של שלי (בנק א')
-          </button>
-          <button onclick="switchMode('general')" id="modeGeneralBtn" class="px-3 py-1.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
-            🌐 סימולטור משכנתא כללית / מחזור
-          </button>
-        </div>
-      </div>
+        
 
       <!-- MAIN INPUTS & METRICS -->
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -182,7 +174,7 @@
               <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-0.5">שווי הנכס (ערך הדירה בשוק)</label>
               <span class="block text-[11px] text-slate-400 mb-1">כמה הדירה שווה היום לפי שמאות או חוזה רכישה</span>
               <div class="relative">
-                <input type="number" id="propValueInput" value="1500000" step="50000" oninput="calculateAll()" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+                <input type="number" id="propValueInput" value="" placeholder="0" step="50000" oninput="calculateAll()" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono text-sm focus:ring-2 focus:ring-blue-500 outline-none">
                 <span class="absolute left-3 top-2.5 text-xs text-slate-400 font-bold">₪</span>
               </div>
             </div>
@@ -191,7 +183,7 @@
               <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-0.5">סך כל ההלוואה (יתרת החוב לבנק)</label>
               <span class="block text-[11px] text-slate-400 mb-1">כמה כסף נשאר לכם להחזיר בסך הכל על קרן הדירה</span>
               <div class="relative">
-                <input type="number" id="loanAmountInput" value="715000" step="5000" oninput="calculateAll()" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+                <input type="number" id="loanAmountInput" value="" placeholder="0" step="5000" oninput="calculateAll()" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono text-sm focus:ring-2 focus:ring-blue-500 outline-none">
                 <span class="absolute left-3 top-2.5 text-xs text-slate-400 font-bold">₪</span>
               </div>
             </div>
@@ -200,7 +192,7 @@
               <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-0.5">החזר חודשי (כמה יורד מהבנק בחודש)</label>
               <span class="block text-[11px] text-slate-400 mb-1">הסכום שיורד לכם מחשבון הבנק בהוראת קבע בכל חודש</span>
               <div class="relative">
-                <input type="number" id="targetPmtInput" value="4200" step="50" oninput="calculateAll()" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+                <input type="number" id="targetPmtInput" value="" placeholder="0" step="50" oninput="calculateAll()" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono text-sm focus:ring-2 focus:ring-blue-500 outline-none">
                 <span class="absolute left-3 top-2.5 text-xs text-slate-400 font-bold">₪</span>
               </div>
             </div>
@@ -210,10 +202,10 @@
               <span class="text-slate-500">אחוז מימון (LTV):</span>
               <span id="ltvBadge" class="px-2.5 py-0.5 rounded-full font-bold font-mono bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">47.7%</span>
             </div>
-            <div class="flex items-center justify-between text-xs">
-              <span class="text-slate-500">תחנת שינוי קרובה:</span>
-              <span class="font-bold text-emerald-600 dark:text-emerald-400 font-mono">15/12/2026 (עוד שבועיים!)</span>
-            </div>
+            <div id="zurielStationLine" class="hidden flex items-center justify-between text-xs pt-1 border-t border-slate-100 dark:border-slate-800">
+                <span class="text-slate-500">תחנת שינוי קרובה:</span>
+                <span class="font-bold text-emerald-600 dark:text-emerald-400 font-mono">15/12/2026 (עוד שבועיים!)</span>
+              </div>
           </div>
         </div>
 
@@ -235,10 +227,10 @@
                 <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500 text-[11px]">
                   <th class="pb-2 font-semibold">שם המסלול</th>
                   <th class="pb-2 font-semibold">יתרת חוב (קרן)</th>
-                  <th class="pb-2 font-semibold">ריבית נוכחית (%)</th>
+                  <th class="pb-2 font-semibold">ריבית נוכחית</th>
+                  <th class="pb-2 font-semibold">ריבית מ-15/12</th>
                   <th class="pb-2 font-semibold">זמן לסיום (שנים)</th>
                   <th class="pb-2 font-semibold">יורד בחודש (החזר)</th>
-                  <th class="pb-2 font-semibold text-center no-print">הסר</th>
                 </tr>
               </thead>
 
@@ -530,15 +522,14 @@
     let currentUserPhone = null;
     let currentMode = 'standard';
 
-    // Standard 25-30 year defaults giving ~500 NIS per 100,000 NIS
     const TRACK_CATALOG = [
       { id: 'prime', name: 'פריים לא צמוד (P)', defaultRate: 5.35, defaultYears: 25 },
-      { id: 'kalatz', name: 'קל"צ - קבועה לא צמודה', defaultRate: 4.95, defaultYears: 25 },
-      { id: 'katz', name: 'ק"צ - קבועה צמודה למדד', defaultRate: 2.80, defaultYears: 25 },
+      { id: 'kalatz', name: 'קל"צ - קבועה לא צמודה', defaultRate: 4.95, defaultYears: 20 },
+      { id: 'katz', name: 'ק"צ - קבועה צמודה למדד', defaultRate: 2.80, defaultYears: 20 },
       { id: 'malatz', name: 'מל"צ - משתנה לא צמודה (כל 5)', defaultRate: 4.40, defaultYears: 25 },
       { id: 'matz', name: 'מ"צ - משתנה צמודה (כל 5)', defaultRate: 3.10, defaultYears: 25 },
-      { id: 'zakaot', name: 'זכאות משרד השיכון (קבועה צמודה)', defaultRate: 2.30, defaultYears: 25 },
-      { id: 'balloon', name: 'הלוואת גישור / בלון (ריבית בלבד)', defaultRate: 5.50, defaultYears: 5 }
+      { id: 'zakaot', name: 'זכאות משרד השיכון (קבועה צמודה)', defaultRate: 2.30, defaultYears: 15 },
+      { id: 'balloon', name: 'הלוואת גישור / בלון (ריבית בלבד)', defaultRate: 5.50, defaultYears: 2 }
     ];
 
     let userTracks = [];
@@ -564,11 +555,10 @@
     function addTrackById(id) {
       const track = TRACK_CATALOG.find(t => t.id === id);
       if (!track) return;
-      // Default: 100,000 NIS at ~500 NIS monthly payment
       userTracks.push({
         id: track.id,
         name: track.name,
-        balance: 100000,
+        balance: 150000,
         rate: track.defaultRate,
         years: track.defaultYears,
         pmtText: ''
@@ -704,7 +694,7 @@
       const third = Math.round(loan / 3);
       userTracks = [
         { id: 'prime', name: 'פריים לא צמוד (P)', balance: third, rate: 5.35, years: 25, pmtText: '' },
-        { id: 'kalatz', name: 'קל"צ - קבועה לא צמודה', balance: third, rate: 4.95, years: 25, pmtText: '' },
+        { id: 'kalatz', name: 'קל"צ - קבועה לא צמודה', balance: third, rate: 4.95, years: 20, pmtText: '' },
         { id: 'malatz', name: 'מל"צ - משתנה לא צמודה (כל 5)', balance: loan - (third * 2), rate: 4.40, years: 25, pmtText: '' }
       ];
       saveUserTracks();
@@ -722,7 +712,6 @@
 
       const stationBanner = document.getElementById('zurielStationBanner');
       const zakaotCard = document.getElementById('zakaotInflationCard');
-      const stationLine = document.getElementById('zurielStationLine');
 
       initUserTracks();
 
@@ -731,21 +720,16 @@
         document.getElementById('adminPanelBanner')?.classList.remove('hidden');
         if (stationBanner) stationBanner.classList.remove('hidden');
         if (zakaotCard) zakaotCard.classList.remove('hidden');
-        if (stationLine) stationLine.classList.remove('hidden');
         document.getElementById('loanAmountInput').value = 709714;
         document.getElementById('targetPmtInput').value = 4241;
-        document.getElementById('propValueInput').value = 1500000;
       } else {
         badge.innerHTML = '<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300 font-medium text-xs font-mono">מנוי מאושר ✓</span>';
         document.getElementById('adminPanelBanner')?.classList.add('hidden');
         if (stationBanner) stationBanner.classList.add('hidden');
         if (zakaotCard) zakaotCard.classList.add('hidden');
-        if (stationLine) stationLine.classList.add('hidden');
-
         if (userTracks.length === 0) {
           document.getElementById('loanAmountInput').value = 0;
           document.getElementById('targetPmtInput').value = 0;
-          document.getElementById('propValueInput').value = 0;
         }
       }
 
@@ -805,7 +789,7 @@
         const totalPmt = userTracks.reduce((acc, t) => {
           if (t.name && t.name.includes('מענק')) return acc;
           const r = ((parseFloat(t.rate) || 0) / 100) / 12;
-          const n = (parseFloat(t.years) || 25) * 12;
+          const n = (parseFloat(t.years) || 0) * 12;
           return acc + Math.round(pmt(r, n, parseFloat(t.balance) || 0));
         }, 0);
 
@@ -814,7 +798,7 @@
       }
 
       const loan = parseFloat(document.getElementById('loanAmountInput')?.value) || (currentUserPhone === MASTER_ADMIN ? 709714 : 0);
-      const propVal = parseFloat(document.getElementById('propValueInput')?.value) || (currentUserPhone === MASTER_ADMIN ? 1500000 : 0);
+      const propVal = parseFloat(document.getElementById('propValueInput')?.value) || 1500000;
 
       const ltv = propVal > 0 && loan > 0 ? ((loan / propVal) * 100).toFixed(1) : '0';
       const ltvBadge = document.getElementById('ltvBadge');
@@ -837,7 +821,7 @@
               <div class="space-y-3">
                 <div class="text-3xl">📋</div>
                 <div class="font-bold text-slate-700 dark:text-slate-300 text-sm">התמהיל שלכם ריק כרגע</div>
-                <p class="text-xs text-slate-400 max-w-sm mx-auto">לחצו על אחד מהמסלולים הלחיצים למטה כדי להוסיף אותו מיידית לתמהיל שלכם (ברירת מחדל: כ-500 ₪ לחודש לכל 100,000 ₪).</p>
+                <p class="text-xs text-slate-400 max-w-sm mx-auto">לחצו על אחד מהמסלולים הלחיצים למטה כדי להוסיף אותו מיידית לתמהיל שלכם.</p>
                 <div class="flex justify-center gap-2 pt-1">
                   <button type="button" onclick="addTrackById('prime')" class="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-sm cursor-pointer">+ הוסף פריים ראשון</button>
                   <button type="button" onclick="loadSampleTracks()" class="px-3.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-medium cursor-pointer">📋 טען תמהיל לדוגמה</button>
@@ -851,7 +835,7 @@
 
       userTracks.forEach((t, i) => {
         const rateMonthly = ((parseFloat(t.rate) || 0) / 100) / 12;
-        const nper = (parseFloat(t.years) || 25) * 12;
+        const nper = (parseFloat(t.years) || 1) * 12;
         const calcPmt = t.name.includes('מענק') ? 0 : Math.round(pmt(rateMonthly, nper, parseFloat(t.balance) || 0));
         const pmtDisplay = t.pmtText ? t.pmtText : (calcPmt > 0 ? calcPmt.toLocaleString() + ' ₪' : 'מענק (0 ₪)');
 
@@ -865,13 +849,13 @@
             </select>
           </td>
           <td class="py-2.5">
-            <input type="number" step="10000" value="${t.balance}" onchange="updateTrackField(${i}, 'balance', this.value)" class="w-24 px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono text-xs"> ₪
+            <input type="number" step="5000" value="${t.balance}" onchange="updateTrackField(${i}, 'balance', this.value)" class="w-24 px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono text-xs"> ₪
           </td>
           <td class="py-2.5">
             <input type="number" step="0.05" value="${t.rate}" onchange="updateTrackField(${i}, 'rate', this.value)" class="w-16 px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono text-xs text-emerald-600 dark:text-emerald-400 font-bold"> %
           </td>
           <td class="py-2.5">
-            <input type="number" step="1" min="1" max="30" value="${t.years || 25}" onchange="updateTrackField(${i}, 'years', this.value)" class="w-14 px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono text-xs"> שנ'
+            <input type="number" step="1" min="1" max="30" value="${t.years}" onchange="updateTrackField(${i}, 'years', this.value)" class="w-14 px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono text-xs"> שנ'
           </td>
           <td class="py-2.5 font-bold font-mono text-slate-800 dark:text-slate-200">${pmtDisplay}</td>
           <td class="py-2.5 text-center no-print">
@@ -936,7 +920,7 @@
         userTracks.forEach(t => {
           const b = parseFloat(t.balance) || 0;
           const r = parseFloat(t.rate) || 0;
-          const y = parseFloat(t.years) || 25;
+          const y = parseFloat(t.years) || 20;
           if (b > 0) {
             totalWeight += b;
             weightedSum += b * (r / 100);
