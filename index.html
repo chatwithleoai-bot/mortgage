@@ -566,17 +566,23 @@
         const res = await fetch('https://raw.githubusercontent.com/chatwithleoai-bot/mortgage/main/approved_users.json?t=' + Date.now());
         if (res.ok) {
           const data = await res.json();
-          const list = data?.approved || data?.approved_numbers;
-          if (list && Array.isArray(list)) {
-            localStorage.setItem('sm_cloud_approved', JSON.stringify(list));
-            return list;
+          if (data && data.approved) {
+            localStorage.setItem('sm_cloud_approved', JSON.stringify(data.approved));
+            return data.approved;
           }
         }
       } catch (e) {
         console.warn('Using local cache for approved users');
       }
       const local = localStorage.getItem('sm_cloud_approved');
-      return local ? JSON.parse(local) : [MASTER_ADMIN];
+      const baseApproved = ["0539514613", "0548532609", "0504148810"];
+      if (local) {
+        try {
+          const arr = JSON.parse(local);
+          return Array.from(new Set([...baseApproved, ...arr]));
+        } catch(e) {}
+      }
+      return baseApproved;
     }
 
     async function loginWithPhone() {
