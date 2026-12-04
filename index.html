@@ -177,20 +177,34 @@
           </h2>
 
           <div class="space-y-3">
+            
             <div>
-              <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">שווי הנכס (בש"ח)</label>
-              <input type="number" id="propValueInput" value="1500000" step="50000" oninput="calculateAll()" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-0.5">שווי הנכס (ערך הדירה בשוק)</label>
+              <span class="block text-[11px] text-slate-400 mb-1">כמה הדירה שווה היום לפי שמאות או חוזה רכישה</span>
+              <div class="relative">
+                <input type="number" id="propValueInput" value="1500000" step="50000" oninput="calculateAll()" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+                <span class="absolute left-3 top-2.5 text-xs text-slate-400 font-bold">₪</span>
+              </div>
             </div>
 
             <div>
-              <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">יתרת קרן נוכחית לסילוק (בש"ח)</label>
-              <input type="number" id="loanAmountInput" value="715000" step="5000" oninput="calculateAll()" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-0.5">סך כל ההלוואה (יתרת החוב לבנק)</label>
+              <span class="block text-[11px] text-slate-400 mb-1">כמה כסף נשאר לכם להחזיר בסך הכל על קרן הדירה</span>
+              <div class="relative">
+                <input type="number" id="loanAmountInput" value="715000" step="5000" oninput="calculateAll()" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+                <span class="absolute left-3 top-2.5 text-xs text-slate-400 font-bold">₪</span>
+              </div>
             </div>
 
             <div>
-              <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">החזר חודשי נוכחי בפועל (בש"ח)</label>
-              <input type="number" id="targetPmtInput" value="4200" step="50" oninput="calculateAll()" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-0.5">החזר חודשי (כמה יורד מהבנק בחודש)</label>
+              <span class="block text-[11px] text-slate-400 mb-1">הסכום שיורד לכם מחשבון הבנק בהוראת קבע בכל חודש</span>
+              <div class="relative">
+                <input type="number" id="targetPmtInput" value="4200" step="50" oninput="calculateAll()" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+                <span class="absolute left-3 top-2.5 text-xs text-slate-400 font-bold">₪</span>
+              </div>
             </div>
+
 
             <div class="pt-2 flex items-center justify-between text-xs">
               <span class="text-slate-500">אחוז מימון (LTV):</span>
@@ -216,16 +230,18 @@
 
           <div class="overflow-x-auto">
             <table class="w-full text-right text-xs">
+              
               <thead>
-                <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500">
-                  <th class="pb-2 font-semibold">מסלול</th>
-                  <th class="pb-2 font-semibold">יתרת קרן</th>
+                <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500 text-[11px]">
+                  <th class="pb-2 font-semibold">שם המסלול</th>
+                  <th class="pb-2 font-semibold">יתרת חוב (קרן)</th>
                   <th class="pb-2 font-semibold">ריבית נוכחית</th>
                   <th class="pb-2 font-semibold">ריבית מ-15/12</th>
-                  <th class="pb-2 font-semibold">שנים נותרו</th>
-                  <th class="pb-2 font-semibold">החזר חודשי</th>
+                  <th class="pb-2 font-semibold">זמן לסיום (שנים)</th>
+                  <th class="pb-2 font-semibold">יורד בחודש (החזר)</th>
                 </tr>
               </thead>
+
               <tbody id="tracksTableBody" class="divide-y divide-slate-100 dark:divide-slate-800/60 font-mono">
                 <!-- Injected via JS -->
               </tbody>
@@ -269,19 +285,19 @@
         <!-- METRICS TILES -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
           <div class="p-4 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm">
-            <span class="text-xs text-slate-500 block mb-1">שנים שנמחקות מהמשכנתא</span>
+            <span class="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-0.5">שנים שנמחקות מהמשכנתא</span><span class="text-[10px] text-slate-400 block mb-1">זמן שהבנק כבר לא יוכל לגבות עליו תשלומים</span>
             <div id="simYearsCut" class="text-3xl font-black font-mono text-blue-600 dark:text-blue-400">0 שנים</div>
             <span id="simNewDuration" class="text-[11px] text-slate-400 mt-1 block">תקופה נותרת: 24 שנים</span>
           </div>
 
           <div class="p-4 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm">
-            <span class="text-xs text-slate-500 block mb-1">חיסכון נקי בריבית לבנק במזומן</span>
+            <span class="text-xs font-bold text-emerald-700 dark:text-emerald-300 block mb-0.5">חיסכון נקי בריבית לבנק במזומן</span><span class="text-[10px] text-slate-400 block mb-1">כסף אמיתי שנשאר אצלכם בכיס במקום להיזרק לבנק</span>
             <div id="simMoneySaved" class="text-3xl font-black font-mono text-emerald-600 dark:text-emerald-400">0 ₪</div>
             <span class="text-[11px] text-slate-400 mt-1 block">כסף שנשאר אצלכם בכיס!</span>
           </div>
 
           <div class="p-4 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm">
-            <span class="text-xs text-slate-500 block mb-1">סך תשלום כולל מעודכן לבנק</span>
+            <span class="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-0.5">סך כל התשלום הכולל לבנק</span><span class="text-[10px] text-slate-400 block mb-1">מחיר הקרן המקורית ועוד כל הריביות שישולמו</span>
             <div id="simTotalCost" class="text-3xl font-black font-mono text-slate-800 dark:text-slate-200">1,100,000 ₪</div>
             <span id="simNewMonthlyPmt" class="text-[11px] text-slate-400 mt-1 block">החזר חודשי חדש: 4,200 ₪</span>
           </div>
@@ -331,60 +347,24 @@
 
     </div>
 
-    
-    <!-- ADMIN MODAL: REVENUE & USER MANAGEMENT -->
+    <!-- ADMIN MODAL -->
     <div id="adminModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-      <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 max-w-lg w-full space-y-5 border border-slate-200 dark:border-slate-800 shadow-2xl">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 max-w-lg w-full space-y-4 border border-slate-200 dark:border-slate-800 shadow-2xl">
         <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
-          <div class="flex items-center gap-2">
-            <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-sm">👑</span>
-            <div>
-              <h3 class="font-bold text-base text-slate-900 dark:text-white">פאנל ניהול והכנסות (צוריאל)</h3>
-              <p class="text-[11px] text-slate-500">מעקב רווחי Bit וניהול הרשאות משתמשים</p>
-            </div>
-          </div>
+          <h3 class="font-bold text-base flex items-center gap-2">
+            <span>👥</span> ניהול מנויים מאושרים (Admin)
+          </h3>
           <button onclick="closeAdminModal()" class="text-slate-400 hover:text-slate-600 text-lg">✕</button>
         </div>
 
-        <!-- REVENUE STATS TILES -->
-        <div class="grid grid-cols-2 gap-3 text-center">
-          <div class="p-3.5 rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-50 dark:from-emerald-950/40 dark:to-slate-800 border border-emerald-200 dark:border-emerald-800/60 shadow-sm">
-            <span class="text-[11px] text-emerald-800 dark:text-emerald-300 font-medium block mb-0.5">💰 סך כל ההכנסות מ-Bit</span>
-            <div id="adminRevenueDisplay" class="text-2xl font-black font-mono text-emerald-600 dark:text-emerald-400">24 ₪</div>
-            <span class="text-[10px] text-slate-400 block mt-0.5">לפי 12 ₪ לכל מנוי</span>
-          </div>
-
-          <div class="p-3.5 rounded-2xl bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-950/40 dark:to-slate-800 border border-blue-200 dark:border-blue-800/60 shadow-sm">
-            <span class="text-[11px] text-blue-800 dark:text-blue-300 font-medium block mb-0.5">👥 מנויים משלמים</span>
-            <div id="adminSubsCountDisplay" class="text-2xl font-black font-mono text-blue-600 dark:text-blue-400">2</div>
-            <span class="text-[10px] text-slate-400 block mt-0.5">משתמשים פעילים</span>
-          </div>
-        </div>
-
-        <!-- ADD USER FORM -->
         <div class="space-y-3">
-          <label class="block text-xs font-bold text-slate-700 dark:text-slate-300">הוספת מנוי חדש ששילם ב-Bit (12 ₪):</label>
           <div class="flex gap-2">
-            <input type="tel" id="newAdminPhone" placeholder="0501234567" class="flex-1 px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-mono text-center outline-none focus:ring-2 focus:ring-indigo-500">
-            <button onclick="addApprovedPhone()" class="px-4 py-2 bg-indigo-600 text-white rounded-xl text-xs font-bold hover:bg-indigo-700 shadow-sm transition-all">
-              + אשר מנוי
-            </button>
+            <input type="tel" id="newAdminPhone" placeholder="0501234567" class="flex-1 px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-mono">
+            <button onclick="addApprovedPhone()" class="px-4 py-2 bg-blue-600 text-white rounded-xl text-xs font-bold hover:bg-blue-700">אשר מנוי +</button>
           </div>
-
-          <!-- USERS LIST -->
-          <div>
-            <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-2">
-              <span>רשימת המשתמשים המאושרים:</span>
-              <span class="text-[11px] text-indigo-600 dark:text-indigo-400">עדכון חי</span>
-            </div>
-            <div class="max-h-52 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800 text-xs rounded-2xl border border-slate-200 dark:border-slate-800 p-2 bg-slate-50/50 dark:bg-slate-800/30" id="usersListContainer">
-              <!-- Rendered via JS -->
-            </div>
-          </div>
+          <div class="max-h-60 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800 text-xs" id="usersListContainer"></div>
         </div>
       </div>
-    </div>
-
     </div>
 
     <!-- LIVE CONFIG MODAL -->
@@ -741,65 +721,31 @@
       document.getElementById('adminModal').classList.add('hidden');
     }
 
-    
-    const PRICE_PER_USER = 12;
-
     async function renderUsersList() {
       const container = document.getElementById('usersListContainer');
       container.innerHTML = 'טוען רשימה...';
       const list = await fetchApprovedUsersFromCloud();
-
-      // Filter paying users (excluding Master Admin)
-      const payingUsers = list.filter(p => p !== MASTER_ADMIN);
-      const totalRevenue = payingUsers.length * PRICE_PER_USER;
-
-      document.getElementById('adminRevenueDisplay').innerText = totalRevenue.toLocaleString() + ' ₪';
-      document.getElementById('adminSubsCountDisplay').innerText = payingUsers.length.toString();
-
       container.innerHTML = '';
       list.forEach(p => {
         const isMaster = p === MASTER_ADMIN;
         const div = document.createElement('div');
-        div.className = 'py-2 px-1 flex items-center justify-between font-mono';
+        div.className = 'py-2 flex items-center justify-between font-mono';
         div.innerHTML = `
-          <div class="flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full ${isMaster ? 'bg-indigo-500' : 'bg-emerald-500'}"></span>
-            <span class="font-bold">${p}</span>
-            ${isMaster ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-700 font-sans font-bold">מנהל על</span>' : '<span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 font-sans font-bold">שילם 12 ₪ ✓</span>'}
-          </div>
-          ${!isMaster ? `<button onclick="removeUserFromList('${p}')" class="text-rose-500 hover:text-rose-700 font-bold text-xs font-sans px-2 py-0.5 rounded hover:bg-rose-50">הסר מנוי ✕</button>` : '<span class="text-xs text-slate-400 font-sans">קבוע</span>'}
+          <span>${p} ${isMaster ? '<strong class="text-indigo-600 mr-1">(Super Admin)</strong>' : '<span class="text-emerald-600 mr-1 font-sans font-bold">(מאושר)</span>'}</span>
+          ${!isMaster ? '<span class="text-xs text-slate-400">פעיל</span>' : '<span class="text-xs text-slate-400 font-sans">קבוע</span>'}
         `;
         container.appendChild(div);
       });
     }
 
-    async function addApprovedPhone() {
+    function addApprovedPhone() {
       const input = document.getElementById('newAdminPhone');
-      let p = input.value.trim().replace(/[^0-9]/g, '');
-      if (p.length < 9) {
-        alert('אנא הזן מספר טלפון תקין');
-        return;
-      }
-
-      let list = await fetchApprovedUsersFromCloud();
-      if (!list.includes(p)) {
-        list.push(p);
-        localStorage.setItem('sm_cloud_approved', JSON.stringify(list));
-        renderUsersList();
+      const p = input.value.trim().replace(/\D/g, '');
+      if (p) {
+        alert('כדי לאשר את ' + p + ' בענן באופן קבוע, פשוט כתוב לאלה בוואטסאפ: "תאשרי את ' + p + '" והיא תעדכן את מסד הנתונים בענן מיידית!');
         input.value = '';
-        alert('המנוי ' + p + ' נוסף בהצלחה למערכת! הכנסה של +12 ₪ נוספה.');
       }
     }
-
-    async function removeUserFromList(phone) {
-      if (!confirm('האם אתה בטוח שברצונך לחסום ולהסיר את ' + phone + ' מהמערכת?')) return;
-      let list = await fetchApprovedUsersFromCloud();
-      list = list.filter(p => p !== phone);
-      localStorage.setItem('sm_cloud_approved', JSON.stringify(list));
-      renderUsersList();
-      alert('המנוי ' + phone + ' הוסר ונחסם מהמערכת.');
-    }
-
 
     // RATES MODAL
     function openRatesModal() {
