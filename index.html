@@ -566,9 +566,10 @@
         const res = await fetch('https://raw.githubusercontent.com/chatwithleoai-bot/mortgage/main/approved_users.json?t=' + Date.now());
         if (res.ok) {
           const data = await res.json();
-          if (data && data.approved) {
-            localStorage.setItem('sm_cloud_approved', JSON.stringify(data.approved));
-            return data.approved;
+          const list = data?.approved || data?.approved_numbers;
+          if (list && Array.isArray(list)) {
+            localStorage.setItem('sm_cloud_approved', JSON.stringify(list));
+            return list;
           }
         }
       } catch (e) {
@@ -596,270 +597,15 @@
       }
     }
 
-    const TRACK_CATALOG = [
-      { name: 'פריים לא צמוד (P)', defaultRate: 5.35, defaultYears: 25 },
-      { name: 'קל"צ - קבועה לא צמודה', defaultRate: 4.95, defaultYears: 20 },
-      { name: 'ק"צ - קבועה צמודה למדד', defaultRate: 2.80, defaultYears: 20 },
-      { name: 'מל"צ - משתנה לא צמודה (כל 5)', defaultRate: 4.40, defaultYears: 25 },
-      { name: 'מ"צ - משתנה צמודה (כל 5)', defaultRate: 3.10, defaultYears: 25 },
-      { name: 'זכאות משרד השיכון (קבועה צמודה)', defaultRate: 2.30, defaultYears: 15 },
-      { name: 'הלוואת גישור / בלון (ריבית בלבד)', defaultRate: 5.50, defaultYears: 2 }
-    ];
-
-    let userTracks = [];
-
-    function initUserTracks() {
-      if (!currentUserPhone) return;
-      const key = 'sm_tracks_' + currentUserPhone;
-      const saved = localStorage.getItem(key);
-
-      if (saved) {
-        try {
-          userTracks = JSON.parse(saved);
-          return;
-        } catch(e) {}
-      }
-
-      if (currentUserPhone === MASTER_ADMIN) {
-        userTracks = [
-          { name: 'חלק 19 (משתנה לא צמודה, עדכון 15/12)', balance: 475280, rate: 4.22, years: 24, pmtText: '2,627 ₪ (ירד ב-204 ₪)' },
-          { name: 'זכאות משרד השיכון (קבועה צמודה)', balance: 222720, rate: 2.30, years: 13, pmtText: '1,410 ₪' },
-          { name: 'מענק מותנה (צמוד 2% - נמחק)', balance: 40000, rate: 2.00, years: 4, pmtText: 'מענק (0 ₪)' }
-        ];
-      } else {
-        // Completely clean slate for other users - zero personal data leaked!
-        userTracks = [];
-      }
-      saveUserTracks();
-    }
-
-    function saveUserTracks() {
-      if (!currentUserPhone) return;
-      localStorage.setItem('sm_tracks_' + currentUserPhone, JSON.stringify(userTracks));
-    }
-
-    function addTrackRow() {
-      userTracks.push({
-        name: 'פריים לא צמוד (P)',
-        balance: 200000,
-        rate: 5.35,
-        years: 25,
-        pmtText: ''
-      });
-      saveUserTracks();
-      calculateAll();
-    }
-
-    function removeTrackRow(index) {
-      userTracks.splice(index, 1);
-      saveUserTracks();
-      calculateAll();
-    }
-
-    function updateTrackField(index, field, value) {
-      if (!userTracks[index]) return;
-      if (field === 'balance' || field === 'rate' || field === 'years') {
-        userTracks[index][field] = parseFloat(value) || 0;
-      } else {
-        userTracks[index][field] = value;
-        // set default rate & years if track changed from catalog
-        const found = TRACK_CATALOG.find(c => c.name === value);
-        if (found) {
-          userTracks[index].rate = found.defaultRate;
-          userTracks[index].years = found.defaultYears;
-        }
-      }
-      saveUserTracks();
-      calculateAll();
-    }
-
-    function loadSampleTracks() {
-      const loan = parseFloat(document.getElementById('loanAmountInput').value) || 600000;
-      const third = Math.round(loan / 3);
-      userTracks = [
-        { name: 'פריים לא צמוד (P)', balance: third, rate: 5.35, years: 25, pmtText: '' },
-        { name: 'קל"צ - קבועה לא צמודה', balance: third, rate: 4.95, years: 20, pmtText: '' },
-        { name: 'מל"צ - משתנה לא צמודה (כל 5)', balance: loan - (third * 2), rate: 4.40, years: 25, pmtText: '' }
-      ];
-      saveUserTracks();
-      calculateAll();
-    }
-
     function showAppDashboard() {
+      initUserTracks();
       document.getElementById('authScreen').classList.add('hidden');
       document.getElementById('appDashboard').classList.remove('hidden');
       document.getElementById('logoutBtn').classList.remove('hidden');
 
-      const badge = document.getElementById('authStatusBadge');
-      badge.classList.remove('hidden');
-      badge.classList.add('flex');
-
-      const stationBanner = document.getElementById('zurielStationBanner');
-      const zakaotCard = document.getElementById('zakaotInflationCard');
-
-      initUserTracks();
-
       if (currentUserPhone === MASTER_ADMIN) {
-        badge.innerHTML = '<span class="px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300 font-bold text-xs font-mono">מנהל מערכת (Super Admin)</span>';
-        document.getElementById('adminPanelBanner').classList.remove('hidden');
-        if (stationBanner) stationBanner.classList.remove('hidden');
-        if (zakaotCard) zakaotCard.classList.remove('hidden');
-        document.getElementById('loanAmountInput').value = 709714;
-        document.getElementById('targetPmtInput').value = 4241;
-      } else {
-        badge.innerHTML = '<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300 font-medium text-xs font-mono">מנוי מאושר ✓</span>';
-        if (stationBanner) stationBanner.classList.add('hidden');
-        if (zakaotCard) zakaotCard.classList.add('hidden');
-        if (userTracks.length === 0) {
-          document.getElementById('loanAmountInput').value = 0;
-          document.getElementById('targetPmtInput').value = 0;
-        }
-      }
-
-      calculateAll();
-    }
-
-    function handleLogout() {
-      currentUserPhone = null;
-      document.getElementById('authScreen').classList.remove('hidden');
-      document.getElementById('appDashboard').classList.add('hidden');
-      document.getElementById('logoutBtn').classList.add('hidden');
-      document.getElementById('authStatusBadge').classList.add('hidden');
-      document.getElementById('paywallBox').classList.add('hidden');
-      document.getElementById('loginPhoneInput').value = '';
-    }
-
-    function openBitApp() {
-      navigator.clipboard.writeText('0539514613').then(() => {
-        window.location.href = 'bit://pay?phone=0539514613';
-        setTimeout(() => {
-          document.getElementById('bitFallbackNotice').classList.remove('hidden');
-        }, 1500);
-      });
-    }
-
-    function copyBitNumber() {
-      navigator.clipboard.writeText('0539514613').then(() => {
-        const btn = document.getElementById('copyBitBtn');
-        btn.innerText = 'המספר הועתק! ✓';
-        btn.classList.add('bg-emerald-600', 'text-white');
-        setTimeout(() => {
-          btn.innerText = 'העתק מספר ל-Bit: 053-9514613';
-          btn.classList.remove('bg-emerald-600', 'text-white');
-        }, 2000);
-      });
-    }
-
-    function sendWhatsAppApprovalRequest() {
-      const phone = document.getElementById('loginPhoneInput').value.trim();
-      const clean = phone.replace(/\D/g, '');
-      const msg = encodeURIComponent('שלום צוריאל, שילמתי 12 ₪ בביט עבור מנוי למחשבון המשכנתאות. מספר הטלפון שלי לכניסה: ' + clean);
-      window.open('https://wa.me/972539514613?text=' + msg, '_blank');
-    }
-
-    function switchMode(mode) {
-      currentMode = mode;
-      saveUserState();
-      calculateAll();
-    }
-
-    function pmt(rateMonthly, nper, pv) {
-      if (rateMonthly === 0) return pv / nper;
-      return (pv * rateMonthly) / (1 - Math.pow(1 + rateMonthly, -nper));
-    }
-
-    function calculateAll() {
-      saveUserState();
-
-      if (userTracks && userTracks.length > 0 && currentUserPhone !== MASTER_ADMIN) {
-        const totalBal = userTracks.reduce((acc, t) => acc + (parseFloat(t.balance) || 0), 0);
-        const totalPmt = userTracks.reduce((acc, t) => {
-          if (t.name && t.name.includes('מענק')) return acc;
-          const r = ((parseFloat(t.rate) || 0) / 100) / 12;
-          const n = (parseFloat(t.years) || 0) * 12;
-          return acc + Math.round(pmt(r, n, parseFloat(t.balance) || 0));
-        }, 0);
-
-        if (totalBal > 0) document.getElementById('loanAmountInput').value = totalBal;
-        if (totalPmt > 0) document.getElementById('targetPmtInput').value = totalPmt;
-      }
-
-      const loan = parseFloat(document.getElementById('loanAmountInput').value) || (currentUserPhone === MASTER_ADMIN ? 709714 : 0);
-      const propVal = parseFloat(document.getElementById('propValueInput').value) || 1500000;
-
-      const ltv = propVal > 0 && loan > 0 ? ((loan / propVal) * 100).toFixed(1) : '0';
-      document.getElementById('ltvBadge').innerText = ltv + '%';
-
-      renderTracks();
-      updateSliderSim();
-      compareBanks();
-    }
-
-    function renderTracks() {
-      const tbody = document.getElementById('tracksTableBody');
-      tbody.innerHTML = '';
-
-      if (!userTracks || userTracks.length === 0) {
-        tbody.innerHTML = `
-          <tr>
-            <td colspan="6" class="py-8 text-center text-slate-400 font-sans">
-              <div class="space-y-3">
-                <div class="text-3xl">📋</div>
-                <div class="font-bold text-slate-700 dark:text-slate-300 text-sm">התמהיל שלכם ריק כרגע</div>
-                <p class="text-xs text-slate-400 max-w-sm mx-auto">לחצו על <strong>"+ הוסף מסלול לתמהיל"</strong> כדי להרכיב את המשכנתא שלכם מכל מסלולי הבנקים, או טענו תמהיל לדוגמה.</p>
-                <div class="flex justify-center gap-2 pt-1">
-                  <button onclick="addTrackRow()" class="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-sm">+ הוסף מסלול ראשון</button>
-                  <button onclick="loadSampleTracks()" class="px-3.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-medium">📋 טען תמהיל לדוגמה</button>
-                </div>
-              </div>
-            </td>
-          </tr>
-        `;
-        return;
-      }
-
-      userTracks.forEach((t, i) => {
-        const rateMonthly = ((parseFloat(t.rate) || 0) / 100) / 12;
-        const nper = (parseFloat(t.years) || 1) * 12;
-        const calcPmt = t.name.includes('מענק') ? 0 : Math.round(pmt(rateMonthly, nper, parseFloat(t.balance) || 0));
-        const pmtDisplay = t.pmtText ? t.pmtText : (calcPmt > 0 ? calcPmt.toLocaleString() + ' ₪' : 'מענק (0 ₪)');
-
-        const tr = document.createElement('tr');
-        tr.className = 'hover:bg-slate-50/50 dark:hover:bg-slate-800/50 transition-colors border-b border-slate-100 dark:border-slate-800/60';
-        tr.innerHTML = `
-          <td class="py-2.5 font-sans">
-            <select onchange="updateTrackField(${i}, 'name', this.value)" class="bg-transparent font-bold text-slate-800 dark:text-slate-200 outline-none cursor-pointer text-xs">
-              ${TRACK_CATALOG.map(c => `<option value="${c.name}" ${t.name.includes(c.name.split(' ')[0]) || t.name === c.name ? 'selected' : ''}>${c.name}</option>`).join('')}
-              ${currentUserPhone === MASTER_ADMIN ? `<option value="${t.name}" selected>${t.name}</option>` : ''}
-            </select>
-          </td>
-          <td class="py-2.5">
-            <input type="number" step="5000" value="${t.balance}" onchange="updateTrackField(${i}, 'balance', this.value)" class="w-24 px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono text-xs"> ₪
-          </td>
-          <td class="py-2.5">
-            <input type="number" step="0.05" value="${t.rate}" onchange="updateTrackField(${i}, 'rate', this.value)" class="w-16 px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono text-xs text-emerald-600 dark:text-emerald-400 font-bold"> %
-          </td>
-          <td class="py-2.5">
-            <input type="number" step="1" min="1" max="30" value="${t.years}" onchange="updateTrackField(${i}, 'years', this.value)" class="w-14 px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono text-xs"> שנ'
-          </td>
-          <td class="py-2.5 font-bold font-mono text-slate-800 dark:text-slate-200">${pmtDisplay}</td>
-          <td class="py-2.5 text-center no-print">
-            <button onclick="removeTrackRow(${i})" title="מחק מסלול" class="text-slate-400 hover:text-red-500 transition-colors p-1 text-sm">🗑️</button>
-          </td>
-        `;
-        tbody.appendChild(tr);
-      });
-    }
-
-    // SLIDER SIMULATOR (ACCURATE SPITZER)
-    function updateSliderSim() {
-      saveUserState();
-      const extra = parseInt(document.getElementById('extraPaymentSlider').value) || 0;
-      document.getElementById('sliderValDisplay').innerText = extra.toLocaleString();
-
-      if (currentUserPhone === MASTER_ADMIN) {
-        // Real-time bank status: today is 4,240.72. On 15/12, Part 19 rate drops from 4.98% to 4.22%, dropping payment automatically by 204 NIS to 4,037 NIS.
-        const baseReducedMonthly = 4037;
+        // Real-time bank status: today's payment is 4,240.72. On 15/12, Part 19 rate drops from 4.98% to 4.22%, dropping payment automatically by 204 NIS to 4,037 NIS.
+        const baseReducedMonthly = 4037; // New automatic monthly payment from 15/12
         const newMonthly = baseReducedMonthly + extra;
 
         const bal19 = 475280;
@@ -888,39 +634,19 @@
         return;
       }
 
-      const loan = parseFloat(document.getElementById('loanAmountInput').value) || 0;
-      if (loan <= 0) {
-        document.getElementById('simYearsCut').innerText = '0 שנים';
-        document.getElementById('simNewDuration').innerText = 'תקופה נותרת: 0 שנים';
-        document.getElementById('simMoneySaved').innerText = '0 ₪';
-        document.getElementById('simTotalCost').innerText = '0 ₪';
-        document.getElementById('simNewMonthlyPmt').innerText = 'החזר חודשי חדש: 0 ₪';
-        return;
-      }
+      const loan = parseFloat(document.getElementById('loanAmountInput').value) || 715000;
 
-      // Calculate weighted interest rate across user tracks
-      let weightedRate = 0.048;
-      let maxYears = 25;
-      if (userTracks && userTracks.length > 0) {
-        let totalWeight = 0;
-        let weightedSum = 0;
-        userTracks.forEach(t => {
-          const b = parseFloat(t.balance) || 0;
-          const r = parseFloat(t.rate) || 0;
-          const y = parseFloat(t.years) || 20;
-          if (b > 0) {
-            totalWeight += b;
-            weightedSum += b * (r / 100);
-            if (y > maxYears) maxYears = y;
-          }
-        });
-        if (totalWeight > 0) weightedRate = weightedSum / totalWeight;
-      }
+      // Effective weighted interest rate calculated from active market rates & tracks:
+      const pRate = Math.max(0, marketRates.prime - 0.65);
+      const kRate = 4.95;
+      const mRate = marketRates.bond2 + 0.85;
+      const effectiveRate = ((pRate + kRate + mRate) / 3) / 100;
+      const r = effectiveRate / 12;
 
-      const r = weightedRate / 12;
-      const baseMonths = maxYears * 12;
+      const baseMonths = 288; // 24 years base duration
       const baseMonthly = Math.round(pmt(r, baseMonths, loan));
       const baseTotal = baseMonthly * baseMonths;
+
       const newMonthly = baseMonthly + extra;
 
       let months = baseMonths;
@@ -942,7 +668,6 @@
       document.getElementById('simTotalCost').innerText = newTotal.toLocaleString() + ' ₪';
       document.getElementById('simNewMonthlyPmt').innerText = 'החזר חודשי חדש: ' + newMonthly.toLocaleString() + ' ₪';
     }
-
     function compareBanks() {
       const primeA = parseFloat(document.getElementById('bankAPrime').value) || 5.85;
       const marginA = parseFloat(document.getElementById('bankAMargin').value) || 0.85;
@@ -952,9 +677,8 @@
       const rateA = (primeA * 0.4 + (marketRates.bond2 + marginA) * 0.6) / 100;
       const rateB = (primeB * 0.4 + (marketRates.bond2 + marginB) * 0.6) / 100;
 
-      const loan = parseFloat(document.getElementById('loanAmountInput').value) || 700000;
-      const totalA = Math.round(pmt(rateA / 12, 288, loan) * 288 - loan);
-      const totalB = Math.round(pmt(rateB / 12, 288, loan) * 288 - loan);
+      const totalA = Math.round(pmt(rateA / 12, 288, 715000) * 288 - 715000);
+      const totalB = Math.round(pmt(rateB / 12, 288, 715000) * 288 - 715000);
 
       document.getElementById('bankATotal').innerText = totalA.toLocaleString() + ' ₪';
       document.getElementById('bankBTotal').innerText = totalB.toLocaleString() + ' ₪';
@@ -963,6 +687,7 @@
       document.getElementById('bankCompResult').innerText = `הורדת המרווח והריבית חוסכת כ-${diff.toLocaleString()} ₪ נטו בריביות!`;
     }
 
+    // ADMIN MODAL
     function openAdminModal() {
       document.getElementById('adminModal').classList.remove('hidden');
       renderUsersList();
@@ -997,6 +722,7 @@
       }
     }
 
+    // RATES MODAL
     function openRatesModal() {
       document.getElementById('editPrime').value = marketRates.prime;
       document.getElementById('editBond2').value = marketRates.bond2;
